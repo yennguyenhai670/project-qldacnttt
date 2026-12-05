@@ -4,54 +4,158 @@
 
 Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên.
 
+## Baseline phạm vi
+
+- **Baseline:** Phiên bản xác định phạm vi được nhóm thống nhất để triển khai và nghiệm thu, không phát sinh thay đổi trầm trọng sau khi phê duyệt.
+- **Phạm vi mục tiêu:** Cung cấp một prototype web trên môi trường nội bộ, hỗ trợ sinh viên ghi nhận thu chi, thiết lập ngân sách và nhận cảnh báo khi chi tiêu vượt các ngưỡng đã chọn.
+- **Tiêu chí hoàn thành:** Các chức năng cốt lõi hoạt động đúng trên dữ liệu mẫu, tài liệu và kịch bản kiểm thử đầy đủ, đồng thời sản phẩm có thể trình diễn trên máy tính và hiển thị cơ bản trên thiết bị di động.
+- **Tài liệu tham chiếu:** `01_tong_quan_va_muc_tieu.md` (mục tiêu), `03_wbs_phan_ra_cong_viec.md` (gói công việc), `04_raci_va_kiem_soat_pham_vi.md` (trách nhiệm và kiểm soát thay đổi).
+
 ## Sản phẩm bàn giao
 
 | Mã | Sản phẩm bàn giao | Tiêu chí nghiệm thu |
 | :--- | :--- | :--- |
-| D01 | Tài liệu xác định phạm vi | Có mục tiêu SMART, stakeholders, phạm vi, WBS tham chiếu, RACI và quy trình thay đổi |
-| D02 | Ứng dụng quản lý thu chi | Người dùng có thể thêm, sửa, xóa và xem danh sách giao dịch kèm danh mục |
-| D03 | Chức năng ngân sách | Người dùng có thể tạo ngân sách theo tháng/danh mục và xem phần trăm đã sử dụng |
-| D04 | Cảnh báo vượt ngân sách | Hệ thống tạo cảnh báo khi chi tiêu đạt ngưỡng cảnh báo hoặc vượt ngân sách |
-| D05 | Báo cáo tổng hợp | Dashboard hiển thị đúng tổng thu, tổng chi và số dư trong kỳ |
-| D06 | Tài liệu demo và kiểm thử | Có hướng dẫn chạy, dữ liệu mẫu và danh sách kịch bản kiểm thử chính |
+| D01 | Tài liệu xác định phạm vi | Có mục tiêu SMART, danh sách stakeholders, In/Out-of-Scope, giả định, ràng buộc, tiêu chí nghiệm thu, tham chiếu WBS/RACI và quy trình thay đổi; đã được PM và nhóm phê duyệt |
+| D02 | Ứng dụng quản lý thu chi | Có tài khoản demo; người dùng nhập được loại giao dịch, ngày, số tiền dương, danh mục và ghi chú; hỗ trợ thêm, xem, sửa, xóa; danh sách có thể lọc cơ bản theo kỳ và danh mục |
+| D03 | Chức năng ngân sách | Người dùng tạo được hạn mức theo tháng và/hoặc danh mục, xem tổng chi đã sử dụng, phần trăm sử dụng và mức còn lại; cấu hình ngưỡng cảnh báo hợp lệ |
+| D04 | Cảnh báo vượt ngân sách | Cảnh báo được kích hoạt khi tổng chi đạt ngưỡng cảnh báo hoặc vượt hạn mức; trạng thái cảnh báo hiển thị rõ trong Dashboard hoặc danh sách ngân sách |
+| D05 | Báo cáo tổng hợp | Dashboard hiển thị đúng tổng thu, tổng chi, số dư theo kỳ; tổng hợp giao dịch gần đây và tình trạng từng ngân sách khi dữ liệu thay đổi |
+| D06 | Tài liệu demo, hạ tầng và kiểm thử | Có sơ đồ hạ tầng demo, yêu cầu môi trường, hướng dẫn cài đặt/chạy, tài khoản và dữ liệu mẫu, danh sách kịch bản kiểm thử chính, kết quả kiểm thử cơ bản và hướng dẫn trình diễn |
 
 ## Trong phạm vi (In-Scope)
 
-- Quản lý tài khoản người dùng cơ bản hoặc tài khoản demo.
-- Ghi nhận giao dịch thu/chi với ngày, số tiền, danh mục và ghi chú.
-- Quản lý danh mục thu/chi mặc định và danh mục do người dùng tạo.
-- Thiết lập ngân sách theo tháng và theo danh mục.
-- Tính toán tổng thu, tổng chi, số dư và tỷ lệ sử dụng ngân sách.
-- Cảnh báo khi chi tiêu đạt ngưỡng cảnh báo hoặc vượt ngân sách.
-- Giao diện responsive cơ bản cho máy tính và thiết bị di động.
-- Prototype hoặc sản phẩm web minh họa chạy được trong môi trường của nhóm.
-- Viết tài liệu quản lý dự án, hướng dẫn sử dụng và báo cáo đồ án.
+- **Quản lý người dùng:** Tạo hoặc sử dụng tài khoản demo; đăng nhập/đăng xuất cơ bản nhằm phân biệt dữ liệu theo người dùng trong môi trường thử nghiệm.
+- **Quản lý giao dịch:** Thêm, xem, sửa và xóa giao dịch thu/chi; bắt buộc nhập loại giao dịch, ngày, số tiền và danh mục; ghi chú là trường tùy chọn.
+- **Quản lý danh mục:** Cung cấp danh mục mẫu cho thu/chi; cho phép người dùng thêm danh mục cá nhân với tên hiển thị rõ ràng.
+- **Thiết lập ngân sách:** Tạo và cập nhật ngân sách theo tháng, danh mục hoặc tổ hợp tháng/danh mục phù hợp với phạm vi ứng dụng.
+- **Tính toán tài chính:** Tính tổng thu, tổng chi, số dư theo kỳ; tính tổng chi đã sử dụng, phần trăm sử dụng và phần còn lại của ngân sách.
+- **Cảnh báo:** Hiển thị trạng thái an toàn, gần đạt ngưỡng và vượt ngân sách dựa trên ngưỡng do người dùng hoặc ứng dụng cấu hình.
+- **Báo cáo cơ bản:** Cung cấp Dashboard tổng hợp, danh sách giao dịch gần đây và tình trạng ngân sách theo dữ liệu hiện tại.
+- **Trải nghiệm sử dụng:** Giao diện web responsive cơ bản, dễ thao tác bằng chuột/bàn phím trên máy tính và hiển thị hợp lý trên thiết bị di động.
+- **Dữ liệu và trình diễn:** Chuẩn bị dữ liệu mẫu, tài khoản demo, luồng thao tác minh họa và bản ứng dụng chạy được trong môi trường của nhóm.
+- **Chất lượng và hồ sơ:** Viết kịch bản kiểm thử cho luồng chính, ghi nhận kết quả kiểm thử cơ bản, hướng dẫn cài đặt/sử dụng và báo cáo đồ án.
+- **Công việc liên quan:** Thực hiện các gói WBS `1.1`–`1.5`, bao gồm phân tích, thiết kế, phát triển, kiểm thử, đóng gói và bàn giao hồ sơ.
+- **Kiến trúc hạ tầng cơ bản:** Xây dựng hạ tầng demo gồm Frontend, Backend/API, cơ sở dữ liệu và cấu hình chạy ứng dụng trên máy nội bộ hoặc máy chủ nội bộ của nhóm.
+
+## Kiến trúc hạ tầng trong phạm vi
+
+### 1. Thành phần hạ tầng
+
+| Thành phần | Phạm vi triển khai | Yêu cầu cơ bản |
+| :--- | :--- | :--- |
+| Frontend | Ứng dụng web chạy trên trình duyệt | Giao diện đăng nhập, quản lý giao dịch, danh mục, ngân sách, cảnh báo và Dashboard |
+| Backend/API | Máy chủ ứng dụng nội bộ hoặc máy local | Xử lý xác thực demo, nghiệp vụ thu chi/ngân sách và cung cấp API cho Frontend |
+| Cơ sở dữ liệu | Cơ sở dữ liệu local hoặc embedded trong môi trường demo | Lưu tài khoản demo, danh mục, giao dịch, ngân sách và trạng thái cảnh báo |
+| Web server/runtime | Runtime và web server cần thiết để chạy ứng dụng | Cấu hình port, môi trường chạy và hướng dẫn khởi động rõ ràng |
+| Dữ liệu demo | Dữ liệu mẫu được nhóm chuẩn bị | Dữ liệu người dùng demo, danh mục mặc định và giao dịch đủ để kiểm thử/trình diễn |
+| Công cụ phát triển | Công cụ lập trình, quản lý mã nguồn và kiểm thử | Sử dụng công cụ phổ biến, miễn phí hoặc open-source khi có thể |
+| Tài liệu triển khai | Hướng dẫn cài đặt và vận hành cơ bản | Mô tả môi trường, các lệnh cài đặt/chạy, tài khoản demo và cách khởi tạo dữ liệu |
+
+### 2. Luồng triển khai và dữ liệu
+
+```text
+Người dùng
+   |
+   v
+Trình duyệt -> Frontend web -> Backend/API -> Cơ sở dữ liệu
+                                      |
+                                      v
+                            Tính toán ngân sách và cảnh báo
+                                      |
+                                      v
+                             Kết quả trả về Frontend
+```
+
+- Frontend tiếp nhận thao tác và hiển thị dữ liệu cho người dùng.
+- Backend/API thực hiện xác thực demo, kiểm tra dữ liệu đầu vào, truy xuất và cập nhật cơ sở dữ liệu.
+- Cơ sở dữ liệu lưu dữ liệu theo từng tài khoản demo và theo danh mục/giai đoạn ngân sách.
+- Backend tính tổng thu, tổng chi, số dư, phần trăm sử dụng ngân sách và trạng thái cảnh báo.
+- Mọi thay đổi giao dịch có thể làm thay đổi tổng hợp Dashboard và trạng thái cảnh báo.
+
+### 3. Môi trường dự án
+
+| Môi trường | Mục đích | Yêu cầu |
+| :--- | :--- | :--- |
+| Môi trường phát triển | Lập trình, kiểm tra từng chức năng | Thành viên có runtime/IDE và cấu hình cài đặt thống nhất |
+| Môi trường kiểm thử | Chạy test case, phát hiện và ghi nhận lỗi | Dữ liệu demo có thể reset/làm mới; kết quả test được ghi lại |
+| Môi trường demo | Trình bày sản phẩm trước giảng viên/nhóm đánh giá | Khởi động ổn định, có tài khoản demo và dữ liệu hoàn chỉnh |
+
+### 4. Yêu cầu hạ tầng phi chức năng cơ bản
+
+- Có hướng dẫn cài đặt và chạy ứng dụng bằng các lệnh rõ ràng.
+- Ứng dụng có thể khởi động lại sau khi thực hiện theo hướng dẫn trong tài liệu.
+- Dữ liệu demo được tách khỏi cấu hình mã nguồn; có thể nạp lại để phục vụ kiểm thử.
+- Các biến môi trường nhạy cảm giả lập như khóa, mật khẩu và thông tin cấu hình phải được lưu an toàn ở mức demo, không hard-code trong tài liệu công khai.
+- Hệ thống có xử lý lỗi cơ bản tại API và thông báo người dùng phù hợp khi dữ liệu đầu vào không hợp lệ.
+- Dữ liệu giao dịch không được làm sai lệch khi thêm, sửa hoặc xóa trong một tài khoản demo.
+- Thời gian phản hồi chức năng cốt lõi đủ nhanh để sử dụng trong buổi demo nội bộ.
+- Không yêu cầu môi trường nhiều máy chủ, cân bằng tải hoặc độ sẵn sàng 24/7.
+
+### 5. Sao lưu, bảo mật và vận hành ở mức demo
+
+- Trước buổi demo, nhóm thực hiện sao lưu hoặc xuất dữ liệu mẫu để có thể khôi phục tình trạng ban đầu.
+- Tài khoản demo chỉ dùng cho mục đích học tập; không lưu mật khẩu ngân hàng hoặc thông tin tài chính thật.
+- Ứng dụng không cam kết bảo mật cấp sản xuất, mã hóa dữ liệu chuyên sâu, kiểm soát truy cập doanh nghiệp hoặc tuân thủ tài chính.
+- Nếu nhóm sử dụng máy chủ nội bộ, chỉ mở port cần thiết cho demo và cấu hình trong phạm vi mạng được phê duyệt.
+- Nhật ký lỗi hoặc log vận hành cơ bản có thể được ghi để hỗ trợ kiểm thử và sửa lỗi trong học phần.
 
 ## Ngoài phạm vi (Out-of-Scope)
 
-- Tích hợp thực tế với tài khoản ngân hàng hoặc ví điện tử.
-- Quét hóa đơn bằng AI/OCR.
-- Dự đoán chi tiêu bằng mô hình machine learning phức tạp.
-- Giao dịch tài chính, thanh toán hoặc chuyển khoản.
-- Hỗ trợ thuế, kế toán doanh nghiệp hoặc lập báo cáo tài chính chuyên sâu.
-- Tính năng cộng tác tài chính nhiều người dùng hoặc nhóm gia đình.
-- Ứng dụng mobile native cho iOS và Android.
-- Triển khai production, vận hành 24/7 hoặc cam kết mức độ bảo mật ngân hàng.
+- Tích hợp trực tiếp hoặc đồng bộ giao dịch với tài khoản ngân hàng, thẻ, ví điện tử và cổng thanh toán.
+- Quét hóa đơn bằng AI/OCR, trích xuất hóa đơn tự động hoặc nhận diện chứng từ.
+- Dự đoán chi tiêu, tư vấn đầu tư và đề xuất tài chính bằng mô hình machine learning phức tạp.
+- Thực hiện giao dịch tài chính, thanh toán, chuyển khoản, rút tiền hoặc nạp tiền thật.
+- Hỗ trợ thuế, kế toán doanh nghiệp, kiểm toán, hóa đơn VAT và lập báo cáo tài chính chuyên sâu.
+- Chia sẻ sổ thu chi, phối hợp nhóm, tạo nhóm gia đình hoặc phân quyền tài chính nhiều người.
+- Ứng dụng native cho iOS/Android, ứng dụng desktop hoặc phát hành trên cửa hàng ứng dụng.
+- Tính năng vận hành production nâng cao: cân bằng tải, sao lưu tự động, giám sát 24/7, SLA thương mại hoặc bảo mật cấp ngân hàng.
+- Kiến trúc microservices phức tạp, container orchestration, Kubernetes, service mesh và hạ tầng multi-region.
+- Triển khai cloud bắt buộc, mua tên miền, mua chứng chỉ TLS thương mại, CDN hoặc dịch vụ hạ tầng trả phí.
+- Pipeline CI/CD production, kiểm thử hiệu năng quy mô lớn, penetration test chuyên sâu và chứng nhận bảo mật.
+- Disaster recovery tự động, hệ thống backup/restore doanh nghiệp và cam kết RTO/RPO.
+- Chạy ứng dụng độc lập trên nhiều máy chủ hoặc hỗ trợ truy cập đồng thời quy mô lớn.
+- Đảm bảo tuân thủ tài chính/chứng từ theo tiêu chuẩn thực tế; dữ liệu trong ứng dụng chỉ phục vụ học tập và trình diễn.
+- Bổ sung đa ngôn ngữ, đa tiền tệ hoặc quy đổi tỷ giá theo thời gian thực ngoài quy mô của học phần.
 
 ## Giả định (Assumptions)
 
-- Dữ liệu chi tiêu được người dùng tự nhập hoặc nạp qua dữ liệu mẫu trong demo.
-- Nhóm có đủ thời gian để hoàn thiện prototype web và tài liệu bàn giao trong học kỳ.
-- Thành viên thống nhất công nghệ phát triển trước khi bắt đầu triển khai.
-- Chức năng demo không yêu cầu thông tin tài chính nhạy cảm từ người dùng thật.
+- Dữ liệu chi tiêu được người dùng tự nhập hoặc nạp qua bộ dữ liệu mẫu; không giả định dữ liệu thực từ các nguồn bên ngoài.
+- Nhóm có đủ thời gian trong học kỳ để hoàn thiện prototype web, tài liệu, kiểm thử và trình diễn.
+- Các thành viên thống nhất công nghệ, định dạng dữ liệu, quyền truy cập kho mã nguồn và quy ước đặt tên trước giai đoạn phát triển.
+- Số tiền được xử lý bằng đơn vị tiền tệ giả định; không yêu cầu cập nhật tỷ giá hoặc quy đổi ngoại tệ.
+- Người dùng biết được mục đích của ứng dụng là quản lý cá nhân cơ bản và chấp nhận cung cấp dữ liệu giả định.
+- Chức năng demo không yêu cầu thông tin tài chính nhạy cảm, tài khoản ngân hàng thật hoặc thông tin cá nhân có giá trị.
+- Môi trường demo có trình duyệt phổ biến, kết nối nội bộ để cài đặt và chạy dự án; không phụ thuộc dịch vụ trả phí bắt buộc.
+- Các tài liệu, dữ liệu mẫu và kịch bản kiểm thử được lưu trữ đồng bộ trên kho của nhóm để mọi thành viên truy cập.
+- Frontend, Backend/API và cơ sở dữ liệu có thể được triển khai trong cùng một máy local hoặc trên máy chủ nội bộ mà không cần hạ tầng cloud.
+- Nhóm thống nhất công nghệ và phiên bản runtime trước khi triển khai để hạn chế sai lệch môi trường.
+- Môi trường demo cho phép khởi động ứng dụng bằng cấu hình hoặc lệnh được mô tả trong tài liệu hướng dẫn.
 
 ## Ràng buộc (Constraints)
 
-- **Thời gian:** Hoàn thành theo lịch học phần và các mốc Task được giảng viên công bố.
-- **Nhân lực:** Nhóm gồm 4 thành viên, có phân công rõ vai trò.
-- **Công nghệ:** Sử dụng công nghệ web phù hợp, dễ cài đặt và chạy trong môi trường nhóm.
-- **Ngân sách:** Không yêu cầu dịch vụ trả phí bắt buộc; ưu tiên công cụ miễn phí hoặc open-source.
-- **Chất lượng:** Chỉ bàn giao prototype với dữ liệu mẫu, chưa cam kết an ninh cấp dịch vụ tài chính.
+- **Thời gian:** Hoàn thành, rà soát và bàn giao theo lịch học phần, các mốc Task và ngày nộp do giảng viên công bố.
+- **Nhân lực:** Nhóm gồm 4 thành viên; các vai trò PM, BA, Tech Lead và Dev/QA phải duy trì trách nhiệm và thời gian phản hồi phù hợp.
+- **Công nghệ:** Ưu tiên công nghệ web phù hợp kinh nghiệm, dễ cài đặt, mở mã nguồn và chạy ổn định trong môi trường nội bộ.
+- **Ngân sách:** Không yêu cầu dịch vụ trả phí bắt buộc; ưu tiên công cụ miễn phí hoặc open-source và tài nguyên do trường/nhóm cung cấp.
+- **Dữ liệu:** Chỉ sử dụng dữ liệu demo hoặc dữ liệu do thành viên chủ động tạo; không thu thập thông tin tài chính nhạy cảm của người dùng thật.
+- **Chất lượng:** Bàn giao prototype hoạt động và bộ kiểm thử cơ bản, không cam kết mức độ an ninh, hiệu năng hoặc độ sẵn sàng của hệ thống tài chính thực.
+- **Tương thích:** Giao diện responsive cơ bản; không cam kết tương thích đầy đủ với mọi thiết bị, hệ điều hành hoặc phiên bản trình duyệt cũ.
+- **Thay đổi:** Mọi thay đổi làm thêm, sửa hoặc bỏ gói công việc trong Baseline phải được ghi nhận bằng Change Request theo tài liệu `04_raci_va_kiem_soat_pham_vi.md`.
+- **Hạ tầng:** Chỉ triển khai hạ tầng demo mức local/nội bộ; không sử dụng dịch vụ cloud, container orchestration hoặc network infrastructure phức tạp nếu chưa được phê duyệt.
+- **Triển khai:** Ứng dụng phải có hướng dẫn cấu hình port, biến môi trường hoặc dữ liệu khởi tạo phù hợp để thành viên khác có thể chạy lại.
+- **Tài nguyên:** Cấu hình server và cơ sở dữ liệu phải phù hợp máy nội bộ/hạ tầng nội bộ; không yêu cầu tăng cấu hình máy chủ hoặc thuê tài nguyên bổ sung.
+
+## Tiêu chí chấp nhận chung
+
+- Sản phẩm có thể chạy theo hướng dẫn và hiển thị đúng Dashboard với dữ liệu mẫu.
+- Toàn bộ luồng CRUD giao dịch cơ bản hoạt động mà không làm sai tổng thu, tổng chi hoặc số dư.
+- Ngân sách tính đúng số tiền đã sử dụng, phần trăm sử dụng và trạng thái cảnh báo khi chi tiêu thay đổi.
+- Không có lỗi nghiêm trọng làm dừng luồng đăng nhập, ghi giao dịch, xem Dashboard hoặc trình diễn.
+- Hạ tầng demo khởi động đầy đủ Frontend, Backend/API và cơ sở dữ liệu theo hướng dẫn không cần thao tác không được tài liệu hóa.
+- Dữ liệu demo có thể khởi tạo lại hoặc khôi phục trạng thái ban đầu trước buổi kiểm thử/trình diễn.
+- Các thành phần hạ tầng trong tài liệu phải có tác dụng rõ ràng và không tạo rủi ro triển khai vượt ngoài phạm vi học phần.
+- Tài liệu quản lý và tài liệu demo trùng khớp với mã nguồn, WBS, RACI và kết quả kiểm thử hiện hành.
+- Các tính năng ngoài phạm vi không được triển khai trừ khi có Change Request được phê duyệt.
 
 ## Phân công biên soạn
 
