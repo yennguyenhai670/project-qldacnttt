@@ -15,7 +15,7 @@
 | :-: | :--- | :-: | :-: | :--- | :--- | :-: | :--- |
 | 1 | Nguyễn Hải Yến | 2451160857 | 66HTTT1 | Nhóm trưởng (PM) | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm | 25% | [yennguyenhai670@gmail.com] |
 | 2 | Nguyễn Thùy Dương | 2451160763 | 66HTTT1 | Thành viên (BA) | Phân tích yêu cầu, xây dựng đặc tả, quản lý phạm vi và tài liệu | 25% | [Chưa cung cấp] |
-| 3 | Nguyễn Văn Đạt | 2451160755 | 66HTTT1 | Thành viên (BA) | Thu thập yêu cầu, phân tích nghiệp vụ, hỗ trợ kiểm soát rủi ro và tài liệu | 25% | [Chưa cung cấp] |
+| 3 | Nguyễn Văn Đạt | 2451160755 | 66HTTT1 | Thành viên (BA) | Thu thập yêu cầu, phân tích nghiệp vụ, hỗ trợ kiểm soát rủi ro và tài liệu | 25% | [fixyoungboy2245@gmail.com] |
 | 4 | Nguyễn Thành Long | 2451160807 | 66HTTT1 | Developer / QA | Phát triển ứng dụng, lập trình, kiểm thử và xây dựng demo | 25% | [Chưa cung cấp] |
 
 ---
