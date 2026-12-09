@@ -1,6 +1,6 @@
 # HỒ SƠ KIỂM SOÁT RỦI RO VÀ QUẢN LÝ TÀI LIỆU
 
-- **Dự án:** Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
 - **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — Lớp `66HTTT1`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Người thực hiện:** Nguyễn Văn Đạt — MSV: `2451160755` *(Thành viên BA: Thu thập yêu cầu, phân tích nghiệp vụ, hỗ trợ kiểm soát rủi ro và tài liệu)*

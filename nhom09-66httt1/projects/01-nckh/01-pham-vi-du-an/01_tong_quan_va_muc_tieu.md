@@ -2,7 +2,7 @@
 
 ## 1. Thông tin dự án
 
-- **Tên đề tài:** Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên.
+- **Tên đề tài:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên.
 - **Mã nhóm:** Nhóm 09 - 66HTTT1.
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường.
 - **Chủ đầu tư nội bộ:** Nhóm sinh viên thực hiện dự án.

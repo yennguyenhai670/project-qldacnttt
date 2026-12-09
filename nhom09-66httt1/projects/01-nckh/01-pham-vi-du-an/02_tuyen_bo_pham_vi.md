@@ -2,7 +2,7 @@
 
 ## Tên dự án
 
-Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên.
+Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên.
 
 ## Baseline phạm vi
 
@@ -36,6 +36,18 @@ Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sác
 - **Chất lượng và hồ sơ:** Viết kịch bản kiểm thử cho luồng chính, ghi nhận kết quả kiểm thử cơ bản, hướng dẫn cài đặt/sử dụng và báo cáo đồ án.
 - **Công việc liên quan:** Thực hiện các gói WBS `1.1`–`1.5`, bao gồm phân tích, thiết kế, phát triển, kiểm thử, đóng gói và bàn giao hồ sơ.
 - **Kiến trúc hạ tầng cơ bản:** Xây dựng hạ tầng demo gồm Frontend, Backend/API, cơ sở dữ liệu và cấu hình chạy ứng dụng trên máy nội bộ hoặc máy chủ nội bộ của nhóm.
+
+### Phân loại ưu tiên xây dựng ứng dụng (MoSCoW — Must Have bắt buộc)
+
+| Mức ưu tiên | Hạng mục | Nội dung bắt buộc đối với sản phẩm ứng dụng |
+| :--- | :--- | :--- |
+| **Must Have** *(Chức năng cốt lõi)* | Lõi nghiệp vụ ứng dụng (`FR-01`–`FR-06`) | Đăng nhập/tài khoản demo; CRUD giao dịch Thu–Chi; quản lý danh mục; tự động tính tổng thu/chi, số dư & Dashboard; thiết lập hạn mức ngân sách; cảnh báo khi đạt ngưỡng hoặc vượt ngân sách. |
+| **Must Have** *(Tạo nên ứng dụng — `APP-01`–`APP-06`)* | Kiến trúc, CSDL & Giao diện | Thiết kế kiến trúc hệ thống, mô hình CSDL (`users`, `categories`, `transactions`, `budgets`, `alerts`) và thiết kế giao diện UI/UX các màn hình chính. |
+| **Must Have** *(Tạo nên ứng dụng — `APP-01`–`APP-06`)* | Backend/API & Frontend | Xây dựng Backend/REST API xử lý nghiệp vụ và Frontend web tương tác kết nối thông suốt với CSDL lưu trữ bền vững (không dùng mock tĩnh). |
+| **Must Have** *(Tạo nên ứng dụng — `APP-01`–`APP-06`)* | Kiểm thử & Triển khai chạy được | Chuẩn bị dữ liệu mẫu (`seed data`), tài khoản demo, kịch bản kiểm thử luồng chính và hướng dẫn cài đặt/khởi chạy (`README.md`). |
+| **Should Have** | Trải nghiệm & phân tích bổ trợ (`FR-07`) | Tìm kiếm, lọc giao dịch theo nhiều tiêu chí (thời gian, danh mục, loại) và biểu đồ cơ cấu chi tiêu trực quan. |
+| **Could Have** | Tiện ích mở rộng (`FR-08`) | Xuất báo cáo tổng hợp tháng cơ bản (nếu còn thời gian sau khi hoàn thiện toàn bộ nhóm *Must Have*). |
+| **Won't Have** | Ngoài phạm vi (`FR-09`) | Liên kết ngân hàng/ví điện tử thật, quét hóa đơn AI/OCR, dự đoán ML, giao dịch tiền thật (thuộc *Out-of-Scope*). |
 
 ## Kiến trúc hạ tầng trong phạm vi
 
@@ -160,3 +172,7 @@ Trình duyệt -> Frontend web -> Backend/API -> Cơ sở dữ liệu
 ## Phân công biên soạn
 
 Người phụ trách chính: **Nguyễn Thùy Dương**.
+
+## Trạng thái phối hợp nhóm
+
+Các thành viên đã push đầy đủ những thay đổi của mình lên kho lưu trữ chung.

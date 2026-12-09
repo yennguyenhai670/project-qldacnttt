@@ -2,7 +2,7 @@
 
 ## Tên đề tài
 
-Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
 
 ## Thành viên
 

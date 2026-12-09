@@ -4,7 +4,7 @@
 
 - **Ten nhom:** `nhom09-66httt1`
 - **Ten lop hoc phan:** Quản Lý Dự Án Công Nghệ Thông Tin - 66HTTT1
-- **Ten de tai / du an:** Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Ten de tai / du an:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
 - **Giang vien huong dan:** Đỗ Oanh Cường
 
 ---

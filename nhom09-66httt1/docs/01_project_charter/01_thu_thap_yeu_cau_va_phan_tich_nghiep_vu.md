@@ -1,6 +1,6 @@
 # THU THẬP YÊU CẦU VÀ PHÂN TÍCH NGHIỆP VỤ (BA)
 
-- **Dự án:** Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
 - **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — Lớp `66HTTT1`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Người thực hiện:** Nguyễn Văn Đạt — MSV: `2451160755` *(Thành viên BA: Thu thập yêu cầu, phân tích nghiệp vụ, hỗ trợ kiểm soát rủi ro và tài liệu)*
@@ -35,11 +35,24 @@
 | **FR-02** | Quản lý giao dịch Thu – Chi | Cho phép thêm, sửa, xóa và xem danh sách giao dịch với các thông tin: loại (Thu/Chi), số tiền, danh mục, ngày giao dịch và ghi chú. | **Must Have** | `D02` |
 | **FR-03** | Quản lý danh mục Thu – Chi | Cung cấp bộ danh mục mặc định (Ăn uống, Nhà trọ, Học tập, Đi lại, Lương/Trợ cấp...) và cho phép người dùng tạo/sửa/xóa danh mục riêng. | **Must Have** | `D02` |
 | **FR-04** | Tính toán số dư & tổng hợp | Tự động tính tổng thu, tổng chi và số dư hiện tại theo kỳ (tháng/tuần) ngay khi có thay đổi giao dịch. | **Must Have** | `D05` |
-| **FR-05** | Thiết lập ngân sách | Cho phép đặt hạn mức ngân sách tổng theo tháng và hạn mức riêng cho từng danh mục chi tiêu. | **Should Have** | `D03` |
-| **FR-06** | Cảnh báo vượt ngân sách | Theo dõi phần trăm ngân sách đã sử dụng và kích hoạt cảnh báo trực quan khi đạt ngưỡng cảnh báo sớm hoặc vượt hạn mức. | **Should Have** | `D04` |
+| **FR-05** | Thiết lập ngân sách | Cho phép đặt hạn mức ngân sách tổng theo tháng và hạn mức riêng cho từng danh mục chi tiêu. | **Must Have** | `D03` |
+| **FR-06** | Cảnh báo vượt ngân sách | Theo dõi phần trăm ngân sách đã sử dụng và kích hoạt cảnh báo trực quan khi đạt ngưỡng cảnh báo sớm hoặc vượt hạn mức. | **Must Have** | `D04` |
 | **FR-07** | Tìm kiếm, lọc & biểu đồ | Cho phép lọc giao dịch theo thời gian/danh mục/loại giao dịch và hiển thị biểu đồ cơ cấu chi tiêu trên Dashboard. | **Should Have** | `D05` |
 | **FR-08** | Hỗ trợ dữ liệu mẫu & xuất báo cáo cơ bản | Cung cấp bộ dữ liệu mẫu để demo/kiểm thử nhanh và hỗ trợ tổng hợp/xuất báo cáo tháng cơ bản (nếu còn nguồn lực). | **Could Have** | `D06` |
 | **FR-09** | Liên kết ngân hàng, OCR, đầu tư | Đồng bộ tự động sao kê ngân hàng/ví điện tử, quét hóa đơn AI/OCR, hoặc phân tích tài chính nâng cao. | **Won't Have** | *Out-of-Scope* |
+
+### 2.1b. Thành phần bắt buộc để tạo nên ứng dụng (Application Must-Have)
+
+Để cấu thành một ứng dụng hoàn chỉnh chạy được (không chỉ dừng ở mô tả chức năng), các thành phần kỹ thuật sau đều là **Must Have**:
+
+| Mã | Thành phần tạo nên ứng dụng | Nội dung bắt buộc | Mức ưu tiên | Liên kết WBS |
+| :---: | :--- | :--- | :---: | :---: |
+| **APP-01** | **Thiết kế kiến trúc & CSDL** | Thiết kế mô hình dữ liệu (`users`, `categories`, `transactions`, `budgets`, `alerts`), sơ đồ ERD và hợp đồng API. | **Must Have** | `1.2.2` |
+| **APP-02** | **Thiết kế giao diện (UI/UX)** | Thiết kế wireframe/prototype các màn hình chính (Đăng nhập, Thu/Chi, Ngân sách, Dashboard, Cảnh báo). | **Must Have** | `1.2.3` |
+| **APP-03** | **Xây dựng Backend & REST API** | Lập trình xử lý nghiệp vụ, xác thực, CRUD, tính toán ngân sách/cảnh báo và kết nối CSDL thật. | **Must Have** | `1.3.1` |
+| **APP-04** | **Xây dựng Frontend (Web UI)** | Lập trình giao diện web tương tác, biểu mẫu nhập liệu, Dashboard và hiển thị cảnh báo trực quan. | **Must Have** | `1.3.2` |
+| **APP-05** | **Tích hợp & Lưu trữ bền vững** | Kết nối thông suốt `Frontend ↔ Backend/API ↔ Database`, đảm bảo dữ liệu không mất khi tải lại trang. | **Must Have** | `1.3.3` |
+| **APP-06** | **Kiểm thử & Đóng gói chạy được** | Có dữ liệu mẫu (`seed data`), bộ test case kiểm thử luồng chính và hướng dẫn cài đặt/chạy (`README.md`). | **Must Have** | `1.4`, `1.5.1` |
 
 ### 2.2. Yêu cầu phi chức năng (Non-Functional Requirements)
 
