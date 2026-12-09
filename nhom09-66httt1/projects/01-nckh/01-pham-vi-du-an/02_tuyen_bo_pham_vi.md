@@ -6,7 +6,7 @@ Xây dựng ứng dụng quản lý chi tiêu và cảnh báo vượt ngân sác
 
 ## Baseline phạm vi
 
-- **Baseline:** Phiên bản xác định phạm vi được nhóm thống nhất để triển khai và nghiệm thu, không phát sinh thay đổi trầm trọng sau khi phê duyệt.
+- **Baseline:** Phiên bản xác định phạm vi được nhóm thống nhất để triển khai và nghiệm thu, không phát sinh thay đổi sau khi phê duyệt.
 - **Phạm vi mục tiêu:** Cung cấp một prototype web trên môi trường nội bộ, hỗ trợ sinh viên ghi nhận thu chi, thiết lập ngân sách và nhận cảnh báo khi chi tiêu vượt các ngưỡng đã chọn.
 - **Tiêu chí hoàn thành:** Các chức năng cốt lõi hoạt động đúng trên dữ liệu mẫu, tài liệu và kịch bản kiểm thử đầy đủ, đồng thời sản phẩm có thể trình diễn trên máy tính và hiển thị cơ bản trên thiết bị di động.
 - **Tài liệu tham chiếu:** `01_tong_quan_va_muc_tieu.md` (mục tiêu), `03_wbs_phan_ra_cong_viec.md` (gói công việc), `04_raci_va_kiem_soat_pham_vi.md` (trách nhiệm và kiểm soát thay đổi).
