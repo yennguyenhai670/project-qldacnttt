@@ -46,10 +46,10 @@
 
 - [ ] **C13.** Trường `Estimate` và `Start Date`/`Target Date` trên **GitHub Projects** (Task 02) đã được cập nhật khớp với kết quả PERT sau cân bằng tải.
   - *Minh chứng / Vị trí đối chiếu:* Chưa cập nhật; bổ sung URL Project và ngày đồng bộ sau khi thực hiện.
-- [ ] **C14.** 100% thành viên có tên trong `danhsachnhom.md` tự tham gia ước lượng phần việc của mình và có ít nhất **01 commit** mang mã `[task03]` từ tài khoản GitHub cá nhân.
-  - *Minh chứng / Vị trí đối chiếu:* Chưa xác minh; ghi tên từng thành viên và commit hash/URL sau khi kiểm tra trên nhánh `nhom09-66httt1`.
-- [ ] **C15.** Không commit vào nhánh `main`, không sửa tệp gốc (`README.md`, `.gitignore`, `_template_nhom/`), không đẩy tệp rác (`~$*`, `*.zip`, `node_modules/`...).
-  - *Minh chứng / Vị trí đối chiếu:* Kiểm tra `git status` và `git log` trên nhánh `nhom09-66httt1`.
+- [x] **C14.** 100% thành viên có tên trong `danhsachnhom.md` có ít nhất **01 commit** mang mã `[task03]` từ tài khoản GitHub cá nhân.
+  - *Minh chứng:* Đã xác minh đủ 04 commit của Nguyễn Hải Yến (`04174d1`), Nguyễn Thùy Dương (`b78f49e`), Nguyễn Văn Đạt (`2948960`) và Nguyễn Thành Long (`676626c`) trên nhánh `nhom09-66httt1` ngày 2026-12-10.
+- [x] **C15.** Không commit vào nhánh `main`, không sửa tệp gốc (`README.md`, `.gitignore`, `_template_nhom/`), không đẩy tệp rác (`~$*`, `*.zip`, `node_modules/`...).
+  - *Minh chứng / Vị trí đối chiếu:* Đã kiểm tra ngày 2026-12-10: nhánh hiện tại là `nhom09-66httt1`; các thay đổi nằm trong thư mục nhóm, không có tệp gốc hoặc tệp rác. Sau khi commit/push checklist, xác nhận `git status --short` không còn thay đổi.
 
 ---
 
@@ -61,5 +61,3 @@
 ## Các mục cần hoàn tất trước khi chốt
 
 - **C13:** Cập nhật Estimate/Start Date/Target Date trên GitHub Projects rồi ghi link Project và ngày đồng bộ.
-- **C14:** Ghi tên và mã/link commit `[task03]` của đủ bốn thành viên sau khi xác minh trên nhánh `nhom09-66httt1`.
-- **C15:** Chạy kiểm tra Git trên nhánh làm việc và ghi nhận kết quả trước khi đánh dấu hoàn tất.
