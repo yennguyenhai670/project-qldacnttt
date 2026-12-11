@@ -2,12 +2,12 @@
 
 ## 1. Thông tin dự án
 
-- **Tên đề tài:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên.
+- **Tên đề tài:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu.
 - **Mã nhóm:** Nhóm 09 - 66HTTT1.
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường.
 - **Chủ đầu tư nội bộ:** Nhóm sinh viên thực hiện dự án.
 - **Người dùng dự kiến:** Sinh viên và nhóm người dùng có nhu cầu quản lý thu chi cá nhân.
-- **Loại sản phẩm:** Prototype hoặc ứng dụng web quản lý tài chính cá nhân phục vụ mục đích học tập và thử nghiệm.
+- **Loại sản phẩm:** Prototype ứng dụng web quản lý tài chính cá nhân, có dự đoán chi tiêu và đánh giá phương pháp dự đoán phục vụ mục đích học tập.
 
 ## 2. Bối cảnh và bài toán thực tiễn
 
@@ -22,6 +22,7 @@ Dự án nhằm xây dựng một ứng dụng tập trung để:
 - Tính toán tổng thu, tổng chi, số dư và tỷ lệ sử dụng ngân sách.
 - Cảnh báo kịp thời khi chi tiêu đạt ngưỡng cảnh báo hoặc vượt ngân sách.
 - Hỗ trợ người dùng xem lại lịch sử giao dịch và rút ra xu hướng chi tiêu cơ bản.
+- Dự đoán tổng chi tiêu tháng tiếp theo từ dữ liệu lịch sử và so sánh độ chính xác của phương pháp trung bình trượt với trung bình trượt có trọng số.
 
 ## 3. Mục đích dự án
 
@@ -30,17 +31,18 @@ Dự án được thực hiện nhằm:
 1. Giảm độ trễ và sai sót trong việc ghi nhận chi tiêu của sinh viên.
 2. Giúp người dùng biết chính xác số tiền còn lại trong kỳ ngân sách.
 3. Cung cấp cảnh báo sớm để người dùng điều chỉnh thói quen chi tiêu.
-4. Tạo ra một prototype minh họa quy trình quản lý tài chính cá nhân đơn giản.
-5. Rèn luyện khả năng phân tích yêu cầu, lập kế hoạch, kiểm soát phạm vi, phân công công việc và quản lý rủi ro theo môn học.
+4. Thử nghiệm và đánh giá độ chính xác của hai phương pháp dự đoán chi tiêu đơn giản trên dữ liệu theo tháng.
+5. Tạo ra một prototype minh họa quy trình quản lý tài chính cá nhân và dự đoán chi tiêu.
+6. Rèn luyện khả năng phân tích yêu cầu, lập kế hoạch, kiểm soát phạm vi, phân công công việc và quản lý rủi ro theo môn học.
 
 ## 4. Mục tiêu SMART
 
 | Tiêu chí | Mục tiêu cụ thể |
 | :--- | :--- |
-| **Specific - Cụ thể** | Xây dựng ứng dụng web cho sinh viên với các chức năng: quản lý tài khoản demo, danh mục thu chi, giao dịch thu chi, ngân sách theo kỳ và danh mục, dashboard tổng hợp và cảnh báo ngân sách. |
-| **Measurable - Đo lường được** | Hoàn thiện đầy đủ ít nhất 100% chức năng cốt lõi; hỗ trợ tạo, xem, sửa, xóa giao dịch; tính đúng tổng thu, tổng chi, số dư và phần trăm ngân sách; thực hiện và ghi lại ít nhất một bộ kịch bản kiểm thử chính. |
-| **Achievable - Khả thi** | Nhóm gồm 4 thành viên phân công rõ vai trò PM, BA, kỹ thuật và Dev/QA. Ưu tiên công nghệ phù hợp kinh nghiệm, khai thác dữ liệu mẫu và hoàn thiện một prototype có thể demo trong môi trường nội bộ. |
-| **Relevant - Liên quan** | Giải quyết nhu cầu sinh viên kiểm soát thu chi, tránh chi vượt ngân sách và hình thành thói quen tài chính lành mạnh. Đồng thời đáp ứng đầu ra của học phần Quản Lý Dự Án Công Nghệ Thông Tin. |
+| **Specific - Cụ thể** | Xây dựng ứng dụng web cho sinh viên quản lý giao dịch, ngân sách, cảnh báo và dashboard; dự đoán tổng chi tiêu tháng kế tiếp bằng trung bình trượt và trung bình trượt có trọng số. |
+| **Measurable - Đo lường được** | Hoàn thiện chức năng cốt lõi; tính đúng các tổng hợp tài chính; hiển thị dự đoán trên web; so sánh hai phương pháp bằng MAE và RMSE trên các tháng kiểm thử được tách theo thứ tự thời gian; lưu kết quả và kịch bản kiểm thử. |
+| **Achievable - Khả thi** | Nhóm gồm 4 thành viên phân công rõ vai trò PM, BA, kỹ thuật và Dev/QA. Hai phương pháp dự đoán dùng phép tính thống kê đơn giản, chạy trên dữ liệu mẫu theo tháng và không cần GPU hay dịch vụ trả phí. |
+| **Relevant - Liên quan** | Giải quyết nhu cầu sinh viên kiểm soát thu chi, tránh chi vượt ngân sách và tham khảo mức chi tiêu dự kiến; đồng thời cung cấp đánh giá có căn cứ về độ chính xác của các phương pháp dự đoán. |
 | **Time-bound - Thời gian** | Hoàn thành tài liệu phạm vi, tài liệu phân tích và thiết kế, prototype, kịch bản kiểm thử, báo cáo và slide trước mốc nộp đồ án do giảng viên công bố. |
 
 ## 5. Sản phẩm cốt lõi dự kiến
@@ -52,8 +54,9 @@ Dự án được thực hiện nhằm:
 | 3 | Thiết lập ngân sách | Cho phép đặt ngân sách theo tháng hoặc danh mục chi tiêu, kèm ngưỡng cảnh báo. |
 | 4 | Hệ thống cảnh báo | Hiển thị cảnh báo khi chi tiêu đạt ngưỡng cảnh báo hoặc đã vượt ngân sách. |
 | 5 | Dashboard tổng hợp | Hiển thị tổng thu, tổng chi, số dư, giao dịch gần đây và tình trạng sử dụng ngân sách. |
-| 6 | Tài liệu quản lý dự án | Bao gồm Project Charter, phạm vi, WBS, RACI, rủi ro, kế hoạch và báo cáo tiến độ. |
-| 7 | Tài liệu hướng dẫn và kiểm thử | Bao gồm hướng dẫn cài đặt, tài khoản demo, kịch bản kiểm thử và kết quả kiểm thử cơ bản. |
+| 6 | Dự đoán và đánh giá độ chính xác | Hiển thị dự đoán chi tiêu tháng kế tiếp; báo cáo so sánh trung bình trượt và trung bình trượt có trọng số bằng MAE/RMSE. |
+| 7 | Tài liệu quản lý dự án | Bao gồm Project Charter, phạm vi, WBS, RACI, rủi ro, kế hoạch và báo cáo tiến độ. |
+| 8 | Tài liệu hướng dẫn và kiểm thử | Bao gồm hướng dẫn cài đặt, tài khoản và dữ liệu demo, kịch bản kiểm thử chức năng/dự đoán và kết quả đánh giá. |
 
 ## 6. Tiêu chí thành công của dự án
 
@@ -61,6 +64,8 @@ Dự án được thực hiện nhằm:
 - Giao dịch thêm/sửa/xóa được lưu đúng thông tin và tổng hợp chính xác vào dashboard.
 - Ngân sách tính đúng tổng chi đã sử dụng và phần trăm còn lại.
 - Hệ thống tạo cảnh báo đúng khi vượt ngưỡng đã cấu hình.
+- Ứng dụng hiển thị dự đoán chi tiêu tháng tiếp theo từ dữ liệu lịch sử đủ điều kiện.
+- Báo cáo so sánh hai phương pháp dự đoán bằng MAE và RMSE trên các tháng kiểm thử theo thứ tự thời gian, nêu rõ dữ liệu và cách chia tập.
 - Giao diện có thể sử dụng được trên máy tính và hiển thị cơ bản trên thiết bị di động.
 - Dữ liệu demo được chuẩn bị đầy đủ để trình diễn.
 - Đầy đủ hồ sơ quản lý dự án, báo cáo đồ án, slide và hướng dẫn chạy trong kho của nhóm.
@@ -72,8 +77,8 @@ Dự án được thực hiện nhằm:
 | :--- | :--- | :--- | :--- |
 | Giảng viên hướng dẫn: Đỗ Oanh Cường | Tư vấn, đánh giá và nghiệm thu | Cao | Bài làm đúng yêu cầu học phần, có cơ sở phân tích và minh chứng kiểm thử |
 | Nhóm sinh viên | Chủ dự án, thực hiện, quản lý và nghiệm thu nội bộ | Cao | Phân công rõ ràng, hoàn thành tiến độ, phát triển kỹ năng làm việc nhóm |
-| Sinh viên - người dùng cuối | Sử dụng ứng dụng | Cao | Giao diện dễ dùng, thao tác nhanh, dữ liệu chính xác và cảnh báo hữu ích |
-| Ban giám khảo | Đánh giá sản phẩm và hồ sơ | Cao | Sản phẩm có tính ứng dụng, tài liệu chặt chẽ và demo minh họa được |
+| Sinh viên - người dùng cuối | Sử dụng ứng dụng | Cao | Giao diện dễ dùng, thao tác nhanh, dữ liệu chính xác, cảnh báo hữu ích và dự đoán dễ hiểu |
+| Ban giám khảo | Đánh giá sản phẩm và hồ sơ | Cao | Sản phẩm có tính ứng dụng, tài liệu chặt chẽ, demo được và có kết quả đánh giá phương pháp dự đoán |
 | Bên hỗ trợ kỹ thuật | Cung cấp hướng dẫn công nghệ khi cần | Trung bình | Giải pháp khả thi, cài đặt và sử dụng ổn định trong môi trường học tập |
 
 ## 8. Phân công trách nhiệm ban đầu

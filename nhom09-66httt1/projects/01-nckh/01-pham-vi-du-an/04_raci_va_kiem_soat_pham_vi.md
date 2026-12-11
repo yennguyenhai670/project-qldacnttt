@@ -1,6 +1,6 @@
 # 04. RACI và kiểm soát phạm vi
 
-- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
 - **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — Lớp `66HTTT1`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Người phụ trách chính:** Nguyễn Thành Long (`2451160807`)
@@ -21,15 +21,19 @@ Bảng RACI ánh xạ vai trò giữa các thành viên với các gói công vi
 | 1.1.1 Xác định bài toán và stakeholders | A/R | C | C | I |
 | 1.1.2 Thu thập yêu cầu nghiệp vụ | A | R | R | C |
 | 1.1.3 Xác định phạm vi và tiêu chí nghiệm thu | A | R | C | C |
+| 1.1.4 Xác định dữ liệu và phương pháp đánh giá | A | R | R | C |
 | 1.2.1 Thiết kế quy trình và use case | A | R | R | C |
 | 1.2.2 Thiết kế kiến trúc và cơ sở dữ liệu | A | C | R | C |
 | 1.2.3 Thiết kế giao diện prototype | A | C | R | C |
+| 1.2.4 Thiết kế luồng dự đoán chi tiêu | A | C | R | R |
 | 1.3.1 Xây dựng backend và API | A | C | R | C |
 | 1.3.2 Xây dựng frontend | A | C | C | R |
 | 1.3.3 Tích hợp dữ liệu và cảnh báo ngân sách | A | C | R | R |
+| 1.3.4 Xây dựng và tích hợp phương pháp dự đoán | A | C | R | R |
 | 1.4.1 Viết kịch bản kiểm thử | A | C | C | R |
 | 1.4.2 Kiểm thử chức năng và giao diện | A | C | C | R |
 | 1.4.3 Sửa lỗi và thu thập phản hồi | A | C | R | R |
+| 1.4.4 Đánh giá độ chính xác dự đoán | A | R | C | R |
 | 1.5.1 Viết tài liệu hướng dẫn | A | C | C | R |
 | 1.5.2 Chuẩn bị báo cáo và slide | A | C | C | R |
 | 1.5.3 Tổng hợp hồ sơ và demo cuối | A/R | C | C | C |

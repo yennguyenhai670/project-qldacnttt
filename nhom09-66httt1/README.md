@@ -2,7 +2,7 @@
 
 ## Tên đề tài
 
-Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
 
 ## Thành viên
 
@@ -15,6 +15,6 @@ Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân 
 
 - `danhsachnhom.md`: Thông tin và phân công thành viên
 - `docs/`: Hồ sơ quản lý dự án và báo cáo đồ án
-- `src/`: Mã nguồn backend, frontend và database
+- `src/`: Mã nguồn backend, frontend và database của web quản lý thu chi, cảnh báo và dự đoán chi tiêu
 
 Chi tiết thành viên, vai trò và deliverables được lưu tại [danhsachnhom.md](danhsachnhom.md).

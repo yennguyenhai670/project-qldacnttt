@@ -1,6 +1,6 @@
 # THU THẬP YÊU CẦU VÀ PHÂN TÍCH NGHIỆP VỤ (BA)
 
-- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
 - **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — Lớp `66HTTT1`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Người thực hiện:** Nguyễn Văn Đạt — MSV: `2451160755` *(Thành viên BA: Thu thập yêu cầu, phân tích nghiệp vụ, hỗ trợ kiểm soát rủi ro và tài liệu)*
@@ -40,6 +40,8 @@
 | **FR-07** | Tìm kiếm, lọc & biểu đồ | Cho phép lọc giao dịch theo thời gian/danh mục/loại giao dịch và hiển thị biểu đồ cơ cấu chi tiêu trên Dashboard. | **Should Have** | `D05` |
 | **FR-08** | Hỗ trợ dữ liệu mẫu & xuất báo cáo cơ bản | Cung cấp bộ dữ liệu mẫu để demo/kiểm thử nhanh và hỗ trợ tổng hợp/xuất báo cáo tháng cơ bản (nếu còn nguồn lực). | **Could Have** | `D06` |
 | **FR-09** | Liên kết ngân hàng, OCR, đầu tư | Đồng bộ tự động sao kê ngân hàng/ví điện tử, quét hóa đơn AI/OCR, hoặc phân tích tài chính nâng cao. | **Won't Have** | *Out-of-Scope* |
+| **FR-10** | Dự đoán chi tiêu tháng tiếp theo | Tổng hợp chi tiêu theo tháng, áp dụng trung bình trượt và trung bình trượt có trọng số `1:2:3` với 3 tháng gần nhất, hiển thị kết quả của cả hai phương pháp trên web; báo thông tin chưa đủ nếu thiếu lịch sử. | **Must Have** | `D07` |
+| **FR-11** | Đánh giá độ chính xác phương pháp dự đoán | So sánh hai phương pháp bằng MAE và RMSE trên 3 tháng cuối của bộ dữ liệu tối thiểu 12 tháng, giữ nguyên thứ tự thời gian; ghi nhận kết quả và mô tả cách đánh giá trong báo cáo. | **Must Have** | `D07` |
 
 ### 2.1b. Thành phần bắt buộc để tạo nên ứng dụng (Application Must-Have)
 
@@ -53,6 +55,7 @@
 | **APP-04** | **Xây dựng Frontend (Web UI)** | Lập trình giao diện web tương tác, biểu mẫu nhập liệu, Dashboard và hiển thị cảnh báo trực quan. | **Must Have** | `1.3.2` |
 | **APP-05** | **Tích hợp & Lưu trữ bền vững** | Kết nối thông suốt `Frontend ↔ Backend/API ↔ Database`, đảm bảo dữ liệu không mất khi tải lại trang. | **Must Have** | `1.3.3` |
 | **APP-06** | **Kiểm thử & Đóng gói chạy được** | Có dữ liệu mẫu (`seed data`), bộ test case kiểm thử luồng chính và hướng dẫn cài đặt/chạy (`README.md`). | **Must Have** | `1.4`, `1.5.1` |
+| **APP-07** | **Dự đoán & hiển thị kết quả** | Tính dự đoán tháng kế tiếp bằng hai phương pháp đơn giản, cung cấp kết quả cho Frontend và hiển thị giá trị dự đoán trên giao diện web. | **Must Have** | `1.2.4`, `1.3.4` |
 
 ### 2.2. Yêu cầu phi chức năng (Non-Functional Requirements)
 
@@ -63,6 +66,7 @@
 | **NFR-03** | **Hiệu năng (Performance)** | Thời gian phản hồi các thao tác CRUD và tải Dashboard tổng hợp trên dữ liệu mẫu dưới 2 giây trong môi trường nội bộ. |
 | **NFR-04** | **Tính toàn vẹn dữ liệu** | Không cho phép nhập số tiền âm hoặc bằng 0, bắt buộc chọn danh mục và ngày hợp lệ; cảnh báo xác nhận trước khi xóa giao dịch/danh mục đang có dữ liệu. |
 | **NFR-05** | **Bảo mật cơ bản** | Mật khẩu tài khoản phải được băm (hash) khi lưu trữ; dữ liệu mẫu demo không sử dụng thông tin tài chính nhạy cảm thật của sinh viên. |
+| **NFR-06** | **Tính hợp lệ của đánh giá dự đoán** | Dữ liệu đánh giá phải được chia theo thứ tự thời gian, không trộn ngẫu nhiên các tháng; MAE/RMSE được tính trên cùng các tháng kiểm thử cho cả hai phương pháp. |
 
 ---
 
@@ -74,6 +78,8 @@
 - **BR-02 (Cập nhật số dư tức thời):**
   $$\text{Số dư trong kỳ} = \sum \text{Khoản Thu trong kỳ} - \sum \text{Khoản Chi trong kỳ}$$
 - **BR-03 (Xử lý danh mục có giao dịch):** Không xóa cứng danh mục đang được gắn với các giao dịch lịch sử (ưu tiên ẩn/ngừng sử dụng hoặc yêu cầu chuyển danh mục để bảo toàn lịch sử thống kê).
+- **BR-04 (Dự đoán theo tháng):** Chỉ tính tổng khoản chi theo tháng dương lịch; dự đoán tổng chi tháng kế tiếp từ ba tháng liền trước. Trung bình trượt là trung bình cộng của ba tháng; trung bình trượt có trọng số dùng trọng số `1:2:3` từ tháng cũ nhất đến mới nhất. Nếu không có đủ lịch sử hợp lệ, ứng dụng không đưa ra con số dự đoán và hiển thị thông báo.
+- **BR-05 (Đánh giá theo thời gian):** Đánh giá hai phương pháp trên cùng ba tháng kiểm thử cuối của bộ dữ liệu tối thiểu 12 tháng, theo kiểu dự đoán một bước tiến; mỗi tháng chỉ sử dụng ba tháng thực tế liền trước, không xáo trộn dữ liệu hoặc dùng dữ liệu tương lai. Tính `MAE = Σ|yᵢ - ŷᵢ| / n` và `RMSE = √(Σ(yᵢ - ŷᵢ)² / n)` trên cùng tập kiểm thử.
 
 ### 3.2. Quy tắc nghiệp vụ thiết lập ngân sách & cảnh báo vượt ngưỡng
 
@@ -126,6 +132,8 @@ flowchart TD
 | **UC-04** | Thiết lập hạn mức ngân sách | Sinh viên | Tạo hoặc cập nhật hạn mức chi tiêu cho cả tháng hoặc từng danh mục. | `1.3.3` |
 | **UC-05** | Nhận và xem cảnh báo ngân sách | Hệ thống / Sinh viên | Tự động kiểm tra ngưỡng sau mỗi giao dịch chi tiêu và hiển thị danh sách cảnh báo. | `1.3.3` |
 | **UC-06** | Xem Dashboard thống kê | Sinh viên | Xem tổng thu, tổng chi, số dư, % tiến độ ngân sách và biểu đồ cơ cấu chi tiêu. | `1.3.2` |
+| **UC-07** | Xem dự đoán chi tiêu | Sinh viên | Xem dự đoán tổng chi tháng kế tiếp theo trung bình trượt và trung bình trượt có trọng số; xem thông báo nếu dữ liệu chưa đủ. | `1.3.4` |
+| **UC-08** | Đánh giá phương pháp dự đoán | Nhóm dự án | Chạy đánh giá MAE/RMSE trên các tháng kiểm thử theo thời gian và ghi nhận phương pháp có sai số thấp hơn trên bộ dữ liệu thử nghiệm. | `1.4.4` |
 
 ### 4.2. Các thực thể nghiệp vụ chính (Domain Entities)
 

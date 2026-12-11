@@ -1,11 +1,11 @@
 # 03. Đánh giá và cân bằng nguồn lực (Resource Assessment & Leveling)
 
-- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
 - **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — Lớp `66HTTT1`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Người phụ trách chính:** Nguyễn Thành Long (`2451160807`)
 
-> **Cơ sở tính:** Phân bổ dưới đây là person-hours trong tổng `E = 220` giờ của bảng PERT, không phải giờ lịch. Quỹ khả dụng giả định là 72 giờ/người theo thống nhất của nhóm. Phân bổ trước cân bằng giao toàn bộ giờ cho người `R` (các gói có hai `R` chia đều, chênh lệch làm tròn ghi ở bảng); sau cân bằng tính thêm giờ rà soát/điều phối của PM, rà nghiệp vụ của BA và hỗ trợ tích hợp. Đây là phương án đề xuất để nhóm duyệt, không phải chấm công thực tế.
+> **Cơ sở tính:** Phân bổ dưới đây là person-hours trong tổng `E = 250` giờ của bảng PERT, không phải giờ lịch. Quỹ khả dụng giả định là 72 giờ/người theo thống nhất của nhóm. Phân bổ trước cân bằng giao toàn bộ giờ cho người `R` (các gói có hai `R` chia đều, chênh lệch làm tròn ghi ở bảng); sau cân bằng tính thêm giờ rà soát/điều phối của PM, rà nghiệp vụ của BA và hỗ trợ tích hợp. Đây là phương án đề xuất để nhóm duyệt, không phải chấm công thực tế.
 
 ---
 
@@ -19,13 +19,13 @@ Trước điều chỉnh, giờ của mỗi gói được tính cho người ch�
 | Thành viên | Quỹ giờ khả dụng | Nhu cầu trước cân bằng | Utilization | Trạng thái |
 | :--- | :---: | :---: | :---: | :--- |
 | Nguyễn Hải Yến (PM) | 72 | 22 | 30.6% | Dư tải |
-| Nguyễn Thùy Dương (BA) | 72 | 29 | 40.3% | Dư tải |
-| Nguyễn Văn Đạt (Tech Lead) | 72 | 90 | 125.0% | Quá tải |
-| Nguyễn Thành Long (Dev/QA) | 72 | 79 | 109.7% | Quá tải |
+| Nguyễn Thùy Dương (BA) | 72 | 36 | 50.0% | Dư tải |
+| Nguyễn Văn Đạt (Tech Lead) | 72 | 103 | 143.1% | Quá tải |
+| Nguyễn Thành Long (Dev/QA) | 72 | 89 | 123.6% | Quá tải |
 
-- **Tổng nhu cầu cơ sở:** 220 giờ công, khớp tổng `E` ở bảng PERT.
-- **Chênh lệch Utilization (Max − Min) trước điều chỉnh:** 94.4 điểm phần trăm.
-- **Điểm quá tải:** Đạt vượt quỹ 18 giờ; Long vượt quỹ 7 giờ. Yến và Dương còn năng lực, nên có thể nhận phần rà soát/điều phối và nghiệp vụ phù hợp chuyên môn.
+- **Tổng nhu cầu cơ sở:** 250 giờ công, khớp tổng `E` ở bảng PERT.
+- **Chênh lệch Utilization (Max − Min) trước điều chỉnh:** 112.5 điểm phần trăm.
+- **Điểm quá tải:** Đạt vượt quỹ 31 giờ; Long vượt quỹ 17 giờ. Yến và Dương còn năng lực, nên có thể nhận phần rà soát/điều phối và nghiệp vụ phù hợp chuyên môn.
 
 ---
 
@@ -40,6 +40,7 @@ Mức hiện tại dưới đây là **giả định sơ bộ theo vai trò**, c
 | `1.3.1` | Backend, REST API và kết nối cơ sở dữ liệu | Nguyễn Văn Đạt | 3/5 / 4/5 *(tạm tính)* | Chốt API contract và sơ đồ dữ liệu trước khi code; Long rà soát test API, Đạt hướng dẫn cách chạy/debug để có người hỗ trợ khi cần. |
 | `1.3.2` | Frontend responsive, biểu mẫu và Dashboard | Nguyễn Thành Long | 3/5 / 4/5 *(tạm tính)* | Chia giao diện thành các màn hình nhỏ, làm prototype sớm; Đạt hỗ trợ rà soát tích hợp API, Dương rà soát luồng nghiệp vụ. |
 | `1.3.3` | Tích hợp dữ liệu và logic cảnh báo ngân sách | Đạt & Long | 3/5 / 4/5 *(tạm tính)* | Thống nhất ví dụ dữ liệu và ngưỡng cảnh báo; cùng viết test cho trường hợp dưới ngưỡng, đạt ngưỡng và vượt ngân sách. |
+| `1.3.4`, `1.4.4` | Dự đoán chuỗi thời gian cơ bản, MAE/RMSE và kiểm thử theo thời gian | Đạt, Dương & Long | 2–3/5 / 4/5 *(tạm tính)* | Ghép cặp chốt công thức và bộ dữ liệu; BA rà soát cách chia tập, Long kiểm thử kết quả hiển thị, Tech Lead rà soát phép tính và tích hợp. |
 | `1.4.2` | Kiểm thử chức năng, giao diện và ghi nhận lỗi | Nguyễn Thành Long | 3/5 / 4/5 *(tạm tính)* | Dương rà soát test theo yêu cầu nghiệp vụ; Yến hỗ trợ theo dõi lỗi, mức độ ưu tiên và quyết định phạm vi xử lý. |
 
 ### 2.2. Single Point of Failure (Điểm nghẽn đơn điểm)
@@ -49,12 +50,13 @@ Mức hiện tại dưới đây là **giả định sơ bộ theo vai trò**, c
 | `1.3.1` Backend & API | Nguyễn Văn Đạt | Backend hoặc hợp đồng API chậm, ảnh hưởng tích hợp và kiểm thử | Đạt cập nhật README/API contract và hướng dẫn chạy local; Long có thể hỗ trợ kiểm tra API theo tài liệu, Dương rà soát tính đúng nghiệp vụ. |
 | `1.3.2` Frontend Web | Nguyễn Thành Long | Giao diện demo hoặc luồng thao tác chính bị chậm | Long chia nhỏ giao diện, push thường xuyên; Đạt hỗ trợ kết nối API, Yến/Dương có thể rà soát nội dung và luồng sử dụng. |
 | `1.3.3` Tích hợp và cảnh báo | Đạt & Long | Lỗi ghép frontend/backend hoặc tính sai trạng thái ngân sách | Dùng API contract, seed data và test case chung; nếu một người vắng, người còn lại có thể tiếp tục theo checklist tích hợp. |
+| `1.3.4` Dự đoán chi tiêu | Nguyễn Văn Đạt & Nguyễn Thành Long | Sai công thức, thiếu dữ liệu lịch sử hoặc không tích hợp được kết quả lên web | Ghi rõ công thức/cửa sổ 3 tháng, có test dữ liệu cố định và hướng dẫn chạy; BA rà soát dữ liệu và phương pháp. |
 
 ---
 
 ## 3. Đánh giá tính khả thi hạ tầng, dữ liệu và ngân sách
 
-- **Dữ liệu (`Seed Data`):** Khả thi nếu nhóm tự tạo dữ liệu giả lập, dự kiến khoảng 50 giao dịch mẫu cùng danh mục, ngân sách và tài khoản demo. Không dùng dữ liệu tài chính thật; nhóm cần thống nhất bộ dữ liệu để kiểm thử và trình diễn lặp lại được.
+- **Dữ liệu (`Seed Data`):** Khả thi nếu nhóm tự tạo dữ liệu giả lập tối thiểu 12 tháng liên tiếp cùng danh mục, ngân sách và tài khoản demo. Không dùng dữ liệu tài chính thật; 3 tháng cuối được giữ làm tập kiểm thử theo thời gian để hai phương pháp có thể so sánh trên cùng dữ liệu.
 - **Phần cứng & Hạ tầng:** Phạm vi prototype web chạy local không yêu cầu GPU hoặc máy chủ chuyên dụng. Bốn máy cá nhân dự kiến đáp ứng nếu cài được runtime, cơ sở dữ liệu và trình duyệt cần thiết; nhóm nên kiểm tra khả năng chạy ứng dụng trên ít nhất hai máy trước buổi demo. Nếu máy thành viên không đáp ứng, ưu tiên SQLite và chạy demo trên máy phù hợp nhất của nhóm; không phụ thuộc dịch vụ Cloud trả phí.
 - **Ngân sách:** Dự kiến dùng GitHub, VS Code và công cụ open-source/local. Chi phí trực tiếp dự kiến là `0 VNĐ`, không bao gồm chi phí cơ hội hoặc chi phí nhân công quy đổi giả định.
 
@@ -77,34 +79,38 @@ Mỗi ô là person-hours của thành viên đóng góp cho gói việc. Tổng
 | `1.1.1` | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | `1.1.2` | 10 | 0 | 6 | 4 | 0 | 2 | 6 | 2 | 0 |
 | `1.1.3` | 8 | 0 | 8 | 0 | 0 | 2 | 6 | 0 | 0 |
+| `1.1.4` | 5 | 0 | 3 | 2 | 0 | 2 | 2 | 1 | 0 |
 | `1.2.1` | 10 | 0 | 5 | 5 | 0 | 2 | 5 | 3 | 0 |
 | `1.2.2` | 16 | 0 | 0 | 16 | 0 | 2 | 2 | 12 | 0 |
 | `1.2.3` | 8 | 0 | 0 | 8 | 0 | 1 | 1 | 6 | 0 |
+| `1.2.4` | 5 | 0 | 0 | 5 | 0 | 1 | 1 | 2 | 1 |
 | `1.3.1` | 38 | 0 | 0 | 38 | 0 | 7 | 8 | 17 | 6 |
 | `1.3.2` | 25 | 0 | 0 | 0 | 25 | 2 | 3 | 3 | 17 |
 | `1.3.3` | 13 | 0 | 0 | 7 | 6 | 2 | 3 | 4 | 4 |
+| `1.3.4` | 12 | 0 | 0 | 6 | 6 | 2 | 3 | 3 | 4 |
 | `1.4.1` | 8 | 0 | 0 | 0 | 8 | 1 | 2 | 0 | 5 |
 | `1.4.2` | 12 | 0 | 0 | 0 | 12 | 2 | 3 | 2 | 5 |
 | `1.4.3` | 12 | 0 | 0 | 6 | 6 | 2 | 2 | 4 | 4 |
+| `1.4.4` | 8 | 0 | 4 | 0 | 4 | 2 | 2 | 1 | 3 |
 | `1.5.1` | 6 | 0 | 0 | 0 | 6 | 1 | 1 | 0 | 4 |
 | `1.5.2` | 6 | 0 | 0 | 0 | 6 | 3 | 2 | 0 | 1 |
 | `1.5.3` | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | `Ẩn-01` | 24 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
 | `Ẩn-02` | 8 | 0 | 4 | 0 | 4 | 0 | 4 | 0 | 4 |
-| **Tổng nhu cầu** | **220** | **22** | **29** | **90** | **79** | **51** | **54** | **59** | **56** |
+| **Tổng nhu cầu** | **250** | **22** | **36** | **103** | **89** | **58** | **62** | **66** | **64** |
 
 ### 4.3. So sánh mức sử dụng trước và sau cân bằng
 
 | Thành viên | Quỹ giờ khả dụng | Trước: giờ / Utilization | Sau: giờ / Utilization | Trạng thái sau |
 | :--- | :---: | :---: | :---: | :--- |
-| Nguyễn Hải Yến (PM) | 72 | 22 / 30.6% | 51 / 70.8% | Tối ưu |
-| Nguyễn Thùy Dương (BA) | 72 | 29 / 40.3% | 54 / 75.0% | Tối ưu |
-| Nguyễn Văn Đạt (Tech Lead) | 72 | 90 / 125.0% | 59 / 81.9% | Tối ưu |
-| Nguyễn Thành Long (Dev/QA) | 72 | 79 / 109.7% | 56 / 77.8% | Tối ưu |
+| Nguyễn Hải Yến (PM) | 72 | 22 / 30.6% | 58 / 80.6% | Tối ưu |
+| Nguyễn Thùy Dương (BA) | 72 | 36 / 50.0% | 62 / 86.1% | Tối ưu |
+| Nguyễn Văn Đạt (Tech Lead) | 72 | 103 / 143.1% | 66 / 91.7% | Tối ưu |
+| Nguyễn Thành Long (Dev/QA) | 72 | 89 / 123.6% | 64 / 88.9% | Tối ưu |
 
-- **Tổng nhu cầu sau cân bằng:** 220 giờ công, bằng Baseline PERT; không cộng trùng effort.
-- **Chênh lệch Utilization sau cân bằng:** `81.9% - 70.8% = 11.1` điểm phần trăm, đạt mục tiêu `<= 20`.
-- **Kết luận:** Theo giả định hiện tại, effort cơ sở sau cân bằng nằm trong khoảng 70.8%–81.9% quỹ giờ mỗi người, không ai vượt 100%. Quỹ dự phòng dự án là 33 giờ; tổng effort gồm dự phòng là 253/288 giờ khả dụng toàn nhóm (87.8%), còn 35 giờ dư địa tổng thể. Ma trận là phương án đề xuất, cần nhóm thống nhất trước khi cập nhật người hỗ trợ, Estimate và ngày trên GitHub Projects.
+- **Tổng nhu cầu sau cân bằng:** 250 giờ công, bằng Baseline PERT; không cộng trùng effort.
+- **Chênh lệch Utilization sau cân bằng:** `91.7% - 80.6% = 11.1` điểm phần trăm, đạt mục tiêu `<= 20`.
+- **Kết luận:** Theo giả định hiện tại, effort cơ sở sau cân bằng nằm trong khoảng 80.6%–91.7% quỹ giờ mỗi người, không ai vượt 100%. Quỹ dự phòng dự án là 37.5 giờ; tổng effort gồm dự phòng là 287.5/288 giờ khả dụng toàn nhóm (99.8%), gần như không còn dư địa. Nhóm cần xác nhận giờ khả dụng thực tế và ước lượng mới; nếu không đủ năng lực, cần thương lượng giảm phạm vi phụ trợ hoặc tăng thời gian trước khi chốt baseline. Ma trận là phương án đề xuất, cần nhóm thống nhất trước khi cập nhật RACI, Estimate và ngày trên GitHub Projects.
 
 ---
 

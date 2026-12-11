@@ -1,6 +1,6 @@
 # 04. Checklist kiểm tra ước lượng nguồn lực (15 Tiêu chí Self-Audit)
 
-- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
 - **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — Lớp `66HTTT1`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Người phụ trách chính:** Nguyễn Hải Yến (`2451160857` — PM)
@@ -11,10 +11,10 @@
 
 ## Nhóm A — Kiểm tra phạm vi và độ bao phủ ước lượng
 
-- [x] **C01.** 100% gói công việc WBS Cấp 3 (In-Scope) và GitHub Issues tương ứng đều có dòng ước lượng nguồn lực (không bỏ sót gói nào).
-  - *Minh chứng / Vị trí đối chiếu:* Đối chiếu 15 gói `1.1.1`–`1.5.3` trong `02_bang_uoc_luong_pert_wbs.md` với 15 issue cấp 3 trong [repository của nhóm](https://github.com/yennguyenhai670/project-qldacnttt) (issue #2–#20, không tính issue cha); đã xác minh ngày 2026-12-10.
-- [x] **C02.** Đã tính đủ các **công việc ẩn thường bị bỏ quên**: họp nhóm định kỳ, thu thập/làm sạch dữ liệu, tích hợp hệ thống, kiểm thử, sửa lỗi (bug fixing), viết báo cáo NCKH và chuẩn bị slide bảo vệ.
-  - *Minh chứng / Vị trí đối chiếu:* `02_bang_uoc_luong_pert_wbs.md` (`1.3.3`, `1.4.1`–`1.4.3`, `1.5.1`–`1.5.2`, `Ẩn-01`, `Ẩn-02`).
+- [ ] **C01.** 100% gói công việc WBS Cấp 3 (In-Scope), các dòng ước lượng và GitHub Issues tương ứng đã được đối chiếu; chưa xác nhận các issue mới cho bốn gói dự đoán.
+  - *Minh chứng / Vị trí đối chiếu:* WBS và PERT có 19 gói Cấp 3 sau khi bổ sung `1.1.4`, `1.2.4`, `1.3.4`, `1.4.4`; cần tạo/đối chiếu issue tương ứng trước khi đánh dấu hoàn tất.
+- [x] **C02.** Đã tính đủ các **công việc ẩn thường bị bỏ quên**: họp nhóm định kỳ, chuẩn bị/làm sạch dữ liệu, tích hợp, kiểm thử chức năng và dự đoán, đánh giá sai số, sửa lỗi, viết báo cáo và chuẩn bị slide.
+  - *Minh chứng / Vị trí đối chiếu:* `02_bang_uoc_luong_pert_wbs.md` (`1.1.4`, `1.3.3`–`1.3.4`, `1.4.1`–`1.4.4`, `1.5.1`–`1.5.2`, `Ẩn-01`, `Ẩn-02`).
 - [x] **C03.** Tuyệt đối không đưa hạng mục thuộc danh sách **Out-of-Scope** (Task 01) vào bảng ước lượng.
   - *Minh chứng / Vị trí đối chiếu:* Đối chiếu `02_bang_uoc_luong_pert_wbs.md` với mục `Ngoài phạm vi (Out-of-Scope)` trong `02_tuyen_bo_pham_vi.md`.
 - [x] **C04.** Đã tách bạch và ước lượng đủ cả nguồn lực nhân sự (Human) lẫn phi nhân sự (Hạ tầng/Compute, Phần mềm/API, Dữ liệu, Ngân sách); sử dụng đơn vị đo thống nhất toàn bảng.

@@ -4,7 +4,7 @@
 
 - **Ten nhom:** `nhom09-66httt1`
 - **Ten lop hoc phan:** Quản Lý Dự Án Công Nghệ Thông Tin - 66HTTT1
-- **Ten de tai / du an:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Ten de tai / du an:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
 - **Giang vien huong dan:** Đỗ Oanh Cường
 
 ---
@@ -45,7 +45,8 @@ nhom09-66httt1/
 - WBS, kế hoạch tiến độ, kế hoạch chi phí và nhân lực
 - Sổ đăng ký rủi ro, biên bản họp và báo cáo tiến độ
 - Báo cáo đồ án và slide thuyết trình
-- Mã nguồn prototype ứng dụng quản lý chi tiêu
+- Mã nguồn prototype web quản lý chi tiêu, cảnh báo ngân sách và dự đoán chi tiêu
+- Báo cáo đánh giá MAE/RMSE của các phương pháp dự đoán trên dữ liệu kiểm thử theo thời gian
 - Tài liệu hướng dẫn cài đặt và thực thi
 
 ---
@@ -66,4 +67,4 @@ nhom09-66httt1/
 2. Cài đặt các package, thư viện và dependency của backend/frontend.
 3. Khởi tạo cơ sở dữ liệu và nạp dữ liệu mẫu nếu có.
 4. Khởi chạy backend và frontend.
-5. Mở ứng dụng, đăng nhập bằng tài khoản mẫu và kiểm tra chức năng quản lý chi tiêu và cảnh báo vượt ngân sách.
+5. Mở ứng dụng, đăng nhập bằng tài khoản mẫu và kiểm tra chức năng quản lý chi tiêu, cảnh báo vượt ngân sách và dự đoán chi tiêu.

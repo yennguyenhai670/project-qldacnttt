@@ -1,12 +1,12 @@
 # 01. Cơ cấu và năng lực nguồn lực
 
-- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
 - **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — lớp `66HTTT1`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Người phụ trách chính:** Nguyễn Thùy Dương (`2451160763`)
-- **Phạm vi:** Nguồn lực cho prototype web chạy local/máy nội bộ, kiểm thử và trình diễn; không bao gồm triển khai production, tích hợp ngân hàng, OCR/AI hay cloud trả phí.
+- **Phạm vi:** Nguồn lực cho prototype web chạy local/máy nội bộ, bao gồm dự đoán bằng trung bình trượt/trung bình trượt có trọng số và đánh giá MAE/RMSE; không bao gồm triển khai production, tích hợp ngân hàng, OCR/AI phức tạp hay cloud trả phí.
 
-> **Cách đọc số liệu:** Vai trò và đầu việc dựa trên danh sách thành viên, WBS, RACI và tuyên bố phạm vi của nhóm. Cấu hình máy, điểm kỹ năng, thời gian 12 tuần × 8 giờ/tuần, stack đề xuất, 50 giao dịch mẫu và chi phí 0 VNĐ là **giả định lập kế hoạch**, không phải số đo hoặc xác nhận độc lập. Nhóm cần xác nhận các giả định này trước khi dùng làm baseline chính thức.
+> **Cách đọc số liệu:** Vai trò và đầu việc dựa trên danh sách thành viên, WBS, RACI và tuyên bố phạm vi của nhóm. Cấu hình máy, điểm kỹ năng, thời gian 12 tuần × 8 giờ/tuần, stack đề xuất, dữ liệu giả lập tối thiểu 12 tháng và chi phí 0 VNĐ là **giả định lập kế hoạch**, không phải số đo hoặc xác nhận độc lập. Nhóm cần xác nhận các giả định này trước khi dùng làm baseline chính thức.
 
 ## 1. Cơ cấu phân rã nguồn lực (RBS)
 
@@ -28,7 +28,7 @@ Vai trò và đầu việc chi tiết cần đọc cùng ma trận RACI. Phân c
 | Máy phát triển cá nhân | 01 máy/thành viên; CPU x64 tối thiểu 2 nhân, RAM tối thiểu 8 GB, khoảng trống lưu trữ tối thiểu 10 GB. GPU tích hợp đủ cho ứng dụng web. | 4 máy; CPU/RAM; GB trống; giờ sử dụng | Cấu hình tối thiểu dự kiến cho IDE, runtime local và trình duyệt; chưa kiểm kê máy thực tế. Xác nhận từng máy trước khi chốt stack. |
 | Môi trường phát triển | Trình duyệt hiện đại, Git, IDE và runtime phù hợp stack được nhóm thống nhất. | 4 môi trường cá nhân | Phiên bản hệ điều hành/runtime hiện có của từng thành viên chưa được ghi nhận. |
 | Môi trường chạy thử/demo | Một máy local hoặc máy nội bộ chạy Frontend, Backend/API và cơ sở dữ liệu. | 1 môi trường demo; số giờ chạy thử | Đúng định hướng local/nội bộ trong tuyên bố phạm vi; không yêu cầu server nhiều máy. |
-| GPU/Cloud/VPS/hosting | Không yêu cầu GPU, huấn luyện mô hình, VPS hoặc hosting trả phí trong baseline hiện tại. | 0 giờ GPU; 0 tháng thuê dự kiến | Đề tài không có xử lý AI/ML; nếu phát sinh nhu cầu phải đánh giá tác động phạm vi và được duyệt trước. |
+| GPU/Cloud/VPS/hosting | Không yêu cầu GPU, VPS hoặc hosting trả phí; hai phương pháp thống kê baseline chạy bằng CPU local. | 0 giờ GPU; 0 tháng thuê dự kiến | Trung bình trượt và trung bình trượt có trọng số chỉ cần phép tính số học trên dữ liệu theo tháng; mô hình AI/ML phức tạp ngoài baseline. |
 | Thiết bị khảo sát/thu thập | Máy tính/điện thoại cá nhân để điền biểu mẫu hoặc phỏng vấn; không cần thiết bị đo chuyên dụng. | Số phản hồi; số buổi khảo sát | Số người tham gia và hình thức khảo sát cần được nhóm ghi lại khi thực hiện. |
 
 **Kiểm tra khả thi:** Cấu hình 2 nhân/8 GB RAM/10 GB trống là ngưỡng lập kế hoạch ban đầu, không phải yêu cầu kiểm chứng của stack cụ thể. Nếu máy thành viên thấp hơn, nhóm thử chạy riêng từng thành phần, giảm dữ liệu mẫu hoặc dùng máy nội bộ khác; không mặc định mua/nâng cấp thiết bị.
@@ -42,11 +42,11 @@ Vai trò và đầu việc chi tiết cần đọc cùng ma trận RACI. Phân c
 | Soạn thảo/lập mô hình | VS Code, Draw.io, Mermaid, Excel/Microsoft Project | Tối đa 4 máy cá nhân | Công cụ đề xuất theo nhu cầu; xác nhận công cụ đã cài và phiên bản. Ưu tiên bản miễn phí. |
 | Stack ứng dụng (đề xuất) | Frontend HTML/CSS/JavaScript; Backend Node.js/Express; SQLite | 1 stack local | Baseline đề xuất để minh họa, chưa khẳng định đã được nhóm chốt. Nếu đổi stack, cập nhật runtime, yêu cầu phần cứng và chi phí. |
 | API bên thứ ba | Không dự kiến dùng API trả phí hoặc API ngân hàng | 0 token trả phí dự kiến | Tránh khóa API/chi phí phát sinh; dùng logic nội bộ của ứng dụng. |
-| Dữ liệu demo/kiểm thử | Dữ liệu giả lập do nhóm tự tạo: tài khoản demo, danh mục, giao dịch thu/chi, ngân sách và ngưỡng cảnh báo | Khoảng 50 giao dịch mẫu (mục tiêu dự kiến) | Dùng để kiểm tra tổng thu/chi, số dư, lọc và trạng thái cảnh báo; không chứa thông tin tài chính thật hoặc dữ liệu định danh nhạy cảm. |
+| Dữ liệu demo/kiểm thử | Dữ liệu giả lập do nhóm tự tạo: tài khoản demo, danh mục, giao dịch thu/chi, ngân sách, cảnh báo và chi tiêu theo tháng | Tối thiểu 12 tháng liên tiếp; số giao dịch theo tháng cần đủ để tạo lịch sử chi tiêu | Dùng kiểm tra nghiệp vụ và đánh giá dự đoán; 3 tháng cuối làm tập kiểm thử theo thứ tự thời gian; không chứa dữ liệu tài chính thật hoặc dữ liệu định danh nhạy cảm. |
 | Khảo sát yêu cầu | Biểu mẫu hoặc phỏng vấn ngắn với sinh viên | Số phản hồi chưa chốt | Ghi ngày, số mẫu, câu hỏi và kết quả tổng hợp trong hồ sơ yêu cầu; không thu thập số tài khoản, mật khẩu hay sao kê thật. |
 | Thư viện/phụ thuộc | Thư viện cần thiết theo stack sau khi thống nhất | Số package chưa xác định | Ưu tiên mã nguồn mở, ghi phiên bản và cách cài đặt trong hướng dẫn; kiểm tra giấy phép và tránh phụ thuộc không cần thiết. |
 
-**Cách chuẩn bị dữ liệu mẫu:** Tạo đủ trường hợp thu/chi bình thường, giao dịch ở nhiều danh mục/kỳ, ngân sách chưa đạt ngưỡng, đạt ngưỡng cảnh báo và vượt ngân sách. Lưu fixture/seed trong repo nếu phù hợp; dữ liệu mẫu không được sao chép từ tài khoản hoặc giao dịch thật của thành viên.
+**Cách chuẩn bị dữ liệu mẫu:** Tạo dữ liệu giả lập gồm tối thiểu 12 tháng liên tiếp, có giao dịch thu/chi bình thường và các trường hợp ngân sách chưa đạt ngưỡng, đạt ngưỡng cảnh báo, vượt ngân sách; bảo đảm có tổng chi theo tháng để chạy hai phương pháp dự đoán và đánh giá trên 3 tháng cuối. Lưu fixture/seed trong repo nếu phù hợp; dữ liệu mẫu không được sao chép từ tài khoản hoặc giao dịch thật của thành viên.
 
 ### 1.4. RBS 4 — Ngân sách và quỹ dự phòng (Budget & Contingency)
 
@@ -86,6 +86,7 @@ Vai trò và đầu việc chi tiết cần đọc cùng ma trận RACI. Phân c
 | Backend và REST API | 1* | 2* | 3* | 2* |
 | Frontend web và responsive | 2* | 2* | 3* | 3* |
 | Test case, kiểm thử chức năng và QA | 3* | 3* | 3* | 3* |
+| Phân tích chuỗi thời gian cơ bản, MAE/RMSE | 2* | 3* | 3* | 2* |
 | Git và cộng tác trên GitHub | 3* | 3* | 3* | 3* |
 
 `*` Cần cá nhân xác nhận. Điểm này không được dùng thay cho đánh giá chuyên môn, bài kiểm tra kỹ thuật hay bằng chứng sản phẩm.
