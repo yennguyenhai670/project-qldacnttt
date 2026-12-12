@@ -11,8 +11,8 @@
 
 ## Nhóm A — Kiểm tra phạm vi và độ bao phủ ước lượng
 
-- [ ] **C01.** 100% gói công việc WBS Cấp 3 (In-Scope), các dòng ước lượng và GitHub Issues tương ứng đã được đối chiếu; chưa xác nhận các issue mới cho bốn gói dự đoán.
-  - *Minh chứng / Vị trí đối chiếu:* WBS và PERT có 19 gói Cấp 3 sau khi bổ sung `1.1.4`, `1.2.4`, `1.3.4`, `1.4.4`; cần tạo/đối chiếu issue tương ứng trước khi đánh dấu hoàn tất.
+- [x] **C01.** 100% gói công việc WBS Cấp 3 (In-Scope) và GitHub Issues tương ứng đã được đối chiếu đầy đủ (19/19 gói).
+  - *Minh chứng / Vị trí đối chiếu:* `02_bang_uoc_luong_pert_wbs.md` (19 gói Cấp 3 `1.1.1`–`1.5.3`) khớp 1-1 với 19 Issue (`#2`–`#24`, bao gồm 4 gói dự đoán `1.1.4` → `#21`, `1.2.4` → `#22`, `1.3.4` → `#23`, `1.4.4` → `#24`) trong `02_bang_anh_xa_wbs_issues.md` (đối chiếu ngày 2026-12-12).
 - [x] **C02.** Đã tính đủ các **công việc ẩn thường bị bỏ quên**: họp nhóm định kỳ, chuẩn bị/làm sạch dữ liệu, tích hợp, kiểm thử chức năng và dự đoán, đánh giá sai số, sửa lỗi, viết báo cáo và chuẩn bị slide.
   - *Minh chứng / Vị trí đối chiếu:* `02_bang_uoc_luong_pert_wbs.md` (`1.1.4`, `1.3.3`–`1.3.4`, `1.4.1`–`1.4.4`, `1.5.1`–`1.5.2`, `Ẩn-01`, `Ẩn-02`).
 - [x] **C03.** Tuyệt đối không đưa hạng mục thuộc danh sách **Out-of-Scope** (Task 01) vào bảng ước lượng.
@@ -36,7 +36,7 @@
 - [x] **C09.** Theo thống nhất của nhóm, quỹ giờ khả dụng (`Available Hours`) dùng cùng giả định cho từng thành viên và đã tính trừ lịch học, lịch thi, việc cá nhân.
   - *Minh chứng / Vị trí đối chiếu:* `01_co_cau_va_nang_luc_nguon_luc.md` (Mục 3: 12 tuần × 8 giờ/tuần × Focus Factor 0.75).
 - [x] **C10.** Theo giả định năng lực hiện tại, sau cân bằng tải **không có thành viên nào bị quá tải (`Utilization > 100%`)** và chênh lệch `Utilization %` giữa thành viên cao nhất và thấp nhất ở mức hợp lý (khuyến nghị `<= 20%`).
-  - *Minh chứng / Vị trí đối chiếu:* `03_danh_gia_va_can_bang_nguon_luc.md` (Mục 4.2: bảng so sánh Trước – Sau cân bằng tải).
+  - *Minh chứng / Vị trí đối chiếu:* `03_danh_gia_va_can_bang_nguon_luc.md` (Mục 4.2 & Mục 4.3, cập nhật ngày 2026-12-12 theo Assignees mới: `Utilization` từ `80.6%` đến `97.2%`, chênh lệch `16.6% <= 20%`).
 - [x] **C11.** Đã hoàn thành **Skill Matrix**, chỉ rõ các **Skill Gap** và **Single Point of Failure**, kèm phương án đào tạo/dự phòng cụ thể.
   - *Minh chứng / Vị trí đối chiếu:* Skill Matrix tại `01_co_cau_va_nang_luc_nguon_luc.md` (Mục 2); Skill Gap, SPOF và phương án backup tại `03_danh_gia_va_can_bang_nguon_luc.md` (Mục 2); cả nhóm đã rà soát và xác nhận hai file ngày 2026-12-10.
 - [x] **C12.** Đã đánh giá tính khả thi của dữ liệu, cấu hình phần cứng/Cloud và chi phí; có phương án dự phòng miễn phí/khả thi nếu vượt hạn mức.
@@ -44,8 +44,9 @@
 
 ## Nhóm D — Kiểm tra tính đồng bộ với GitHub Projects và kỷ luật Git
 
-- [ ] **C13.** Trường `Estimate` và `Start Date`/`Target Date` trên **GitHub Projects** (Task 02) đã được cập nhật khớp với kết quả PERT sau cân bằng tải.
-  - *Minh chứng / Vị trí đối chiếu:* Chưa cập nhật; bổ sung URL Project và ngày đồng bộ sau khi thực hiện.
+- [x] **C13.** Trường `Estimate` và `Start Date`/`Target Date` trên **GitHub Projects** (Task 02) đã được cập nhật khớp với kết quả PERT sau cân bằng tải.
+  - *Minh chứng / Vị trí đối chiếu:* GitHub Project: https://github.com/users/yennguyenhai670/projects/6/views/3 (Roadmap) và https://github.com/users/yennguyenhai670/projects/6/views/5 (Table). Đối chiếu ngày 2026-12-12:
+    - 19/19 Issue đã có `Estimate` PERT, `Start Date`/`Target Date` và đã cân bằng lại `Assignees` khớp với `02_bang_anh_xa_wbs_issues.md` và `03_phan_cong_va_can_bang_tai.md`.
 - [x] **C14.** 100% thành viên có tên trong `danhsachnhom.md` có ít nhất **01 commit** mang mã `[task03]` từ tài khoản GitHub cá nhân.
   - *Minh chứng:* Đã xác minh đủ 04 commit của Nguyễn Hải Yến (`04174d1`), Nguyễn Thùy Dương (`b78f49e`), Nguyễn Văn Đạt (`2948960`) và Nguyễn Thành Long (`676626c`) trên nhánh `nhom09-66httt1` ngày 2026-12-10.
 - [x] **C15.** Không commit vào nhánh `main`, không sửa tệp gốc (`README.md`, `.gitignore`, `_template_nhom/`), không đẩy tệp rác (`~$*`, `*.zip`, `node_modules/`...).
@@ -58,6 +59,3 @@
 - **PM rà soát & tổng hợp:** Nguyễn Hải Yến (`2451160857`)
 - **Các thành viên xác nhận:** Nguyễn Thùy Dương, Nguyễn Văn Đạt, Nguyễn Thành Long
 
-## Các mục cần hoàn tất trước khi chốt
-
-- **C13:** Cập nhật Estimate/Start Date/Target Date trên GitHub Projects rồi ghi link Project và ngày đồng bộ.

@@ -29,21 +29,21 @@
 | **1.1.1** | Xác định bài toán và stakeholders | Nguyễn Hải Yến | 6 | 8 | 10 | 8 | 0.67 | Thấp | Một bản tổng quan, mục tiêu SMART và danh sách stakeholders. |
 | **1.1.2** | Thu thập yêu cầu nghiệp vụ | Nguyễn Thùy Dương & Nguyễn Văn Đạt | 7 | 10 | 13 | 10 | 1.00 | Thấp | Khảo sát/tổng hợp yêu cầu; nhóm FR/NFR, ưu tiên MoSCoW và quy tắc cảnh báo/dự đoán. |
 | **1.1.3** | Xác định phạm vi và tiêu chí nghiệm thu | Nguyễn Thùy Dương | 6 | 8 | 10 | 8 | 0.67 | Thấp | Chốt Scope Baseline, In/Out-of-Scope và tiêu chí nghiệm thu D01–D07. |
-| **1.1.4** | Xác định dữ liệu và phương pháp đánh giá | Nguyễn Thùy Dương & Nguyễn Văn Đạt | 3 | 5 | 7 | 5 | 0.67 | Thấp | Chốt tổng chi theo tháng, cửa sổ dự đoán 3 tháng, tập kiểm thử cuối kỳ và công thức MAE/RMSE. |
-| **1.2.1** | Thiết kế quy trình và use case | Nguyễn Thùy Dương & Nguyễn Văn Đạt | 7 | 10 | 13 | 10 | 1.00 | Thấp | Use case và luồng ghi nhận giao dịch, ngân sách, cảnh báo. |
+| **1.1.4** | Xác định dữ liệu và phương pháp đánh giá | Nguyễn Thùy Dương | 3 | 5 | 7 | 5 | 0.67 | Thấp | Chốt tổng chi theo tháng, cửa sổ dự đoán 3 tháng, tập kiểm thử cuối kỳ và công thức MAE/RMSE. |
+| **1.2.1** | Thiết kế quy trình và use case | Nguyễn Thùy Dương | 7 | 10 | 13 | 10 | 1.00 | Thấp | Use case và luồng ghi nhận giao dịch, ngân sách, cảnh báo. |
 | **1.2.2** | Thiết kế kiến trúc và cơ sở dữ liệu | Nguyễn Văn Đạt | 12 | 16 | 20 | 16 | 1.33 | Trung bình | Sơ đồ kiến trúc, ERD các thực thể cốt lõi và API contract. |
-| **1.2.3** | Thiết kế giao diện prototype | Nguyễn Văn Đạt | 5 | 8 | 11 | 8 | 1.00 | Thấp | Wireframe/prototype cho đăng nhập, thu chi, ngân sách, Dashboard, cảnh báo và dự đoán. |
-| **1.2.4** | Thiết kế luồng dự đoán chi tiêu | Nguyễn Văn Đạt & Nguyễn Thành Long | 3 | 5 | 7 | 5 | 0.67 | Thấp | Đặc tả hai phương pháp, điều kiện đủ dữ liệu, API và hiển thị dự đoán. |
+| **1.2.3** | Thiết kế giao diện prototype | Nguyễn Hải Yến | 5 | 8 | 11 | 8 | 1.00 | Thấp | Wireframe/prototype cho đăng nhập, thu chi, ngân sách, Dashboard, cảnh báo và dự đoán. |
+| **1.2.4** | Thiết kế luồng dự đoán chi tiêu | Nguyễn Thùy Dương | 3 | 5 | 7 | 5 | 0.67 | Thấp | Đặc tả hai phương pháp, điều kiện đủ dữ liệu, API và hiển thị dự đoán. |
 | **1.3.1** | Xây dựng backend và API | Nguyễn Văn Đạt | 28 | 38 | 48 | 38 | 3.33 | Cao | Backend demo, CRUD nghiệp vụ trong phạm vi, xác thực demo và kết nối cơ sở dữ liệu. |
 | **1.3.2** | Xây dựng frontend | Nguyễn Thành Long | 19 | 25 | 31 | 25 | 2.00 | Trung bình | Các màn hình chính, biểu mẫu thu chi, bộ lọc và Dashboard responsive cơ bản. |
-| **1.3.3** | Tích hợp dữ liệu và cảnh báo ngân sách | Nguyễn Văn Đạt & Nguyễn Thành Long | 9 | 13 | 17 | 13 | 1.33 | Trung bình | Tích hợp FE/BE/DB; kiểm tra tính tổng chi, tỷ lệ sử dụng và trạng thái cảnh báo. |
-| **1.3.4** | Xây dựng và tích hợp phương pháp dự đoán | Nguyễn Văn Đạt & Nguyễn Thành Long | 8 | 12 | 16 | 12 | 1.33 | Trung bình | Tổng hợp chi tiêu theo tháng; lập trình trung bình trượt/trung bình trượt có trọng số và hiển thị kết quả. |
-| **1.4.1** | Viết kịch bản kiểm thử | Nguyễn Thành Long | 6 | 8 | 10 | 8 | 0.67 | Thấp | Test case cho CRUD, ngân sách, dữ liệu biên và các trạng thái cảnh báo. |
-| **1.4.2** | Kiểm thử chức năng và giao diện | Nguyễn Thành Long | 8 | 12 | 16 | 12 | 1.33 | Trung bình | Chạy luồng chính trên trình duyệt máy tính/di động; ghi kết quả và defect. |
+| **1.3.3** | Tích hợp dữ liệu và cảnh báo ngân sách | Nguyễn Thành Long | 9 | 13 | 17 | 13 | 1.33 | Trung bình | Tích hợp FE/BE/DB; kiểm tra tính tổng chi, tỷ lệ sử dụng và trạng thái cảnh báo. |
+| **1.3.4** | Xây dựng và tích hợp phương pháp dự đoán | Nguyễn Thành Long | 8 | 12 | 16 | 12 | 1.33 | Trung bình | Tổng hợp chi tiêu theo tháng; lập trình trung bình trượt/trung bình trượt có trọng số và hiển thị kết quả. |
+| **1.4.1** | Viết kịch bản kiểm thử | Nguyễn Thùy Dương | 6 | 8 | 10 | 8 | 0.67 | Thấp | Test case cho CRUD, ngân sách, dữ liệu biên và các trạng thái cảnh báo. |
+| **1.4.2** | Kiểm thử chức năng và giao diện | Nguyễn Hải Yến | 8 | 12 | 16 | 12 | 1.33 | Trung bình | Chạy luồng chính trên trình duyệt máy tính/di động; ghi kết quả và defect. |
 | **1.4.3** | Sửa lỗi và thu thập phản hồi | Nguyễn Văn Đạt & Nguyễn Thành Long | 7 | 12 | 17 | 12 | 1.67 | Trung bình | Ước lượng xử lý lỗi ưu tiên cao và chỉnh sửa nhỏ sau kiểm thử nội bộ. |
-| **1.4.4** | Đánh giá độ chính xác dự đoán | Nguyễn Thùy Dương & Nguyễn Thành Long | 5 | 8 | 11 | 8 | 1.00 | Thấp | Chạy hai phương pháp trên cùng 3 tháng kiểm thử; tính MAE/RMSE và ghi nhận giới hạn kết quả. |
-| **1.5.1** | Viết tài liệu hướng dẫn | Nguyễn Thành Long | 4 | 6 | 8 | 6 | 0.67 | Thấp | README hướng dẫn cài đặt/chạy, dữ liệu mẫu và thao tác chức năng chính. |
-| **1.5.2** | Chuẩn bị báo cáo và slide | Nguyễn Thành Long | 4 | 6 | 8 | 6 | 0.67 | Thấp | Tổng hợp báo cáo và slide từ tài liệu, thiết kế và kết quả kiểm thử hiện có. |
+| **1.4.4** | Đánh giá độ chính xác dự đoán | Nguyễn Thùy Dương | 5 | 8 | 11 | 8 | 1.00 | Thấp | Chạy hai phương pháp trên cùng 3 tháng kiểm thử; tính MAE/RMSE và ghi nhận giới hạn kết quả. |
+| **1.5.1** | Viết tài liệu hướng dẫn | Nguyễn Hải Yến | 4 | 6 | 8 | 6 | 0.67 | Thấp | README hướng dẫn cài đặt/chạy, dữ liệu mẫu và thao tác chức năng chính. |
+| **1.5.2** | Chuẩn bị báo cáo và slide | Nguyễn Hải Yến | 4 | 6 | 8 | 6 | 0.67 | Thấp | Tổng hợp báo cáo và slide từ tài liệu, thiết kế và kết quả kiểm thử hiện có. |
 | **1.5.3** | Tổng hợp hồ sơ và demo cuối | Nguyễn Hải Yến | 6 | 8 | 10 | 8 | 0.67 | Thấp | Rà soát hồ sơ, đồng bộ phiên bản và tổng duyệt demo. |
 | **Ẩn-01** | Họp nhóm định kỳ và đồng bộ GitHub Projects | Cả nhóm (PM chủ trì) | 20 | 24 | 28 | 24 | 1.33 | Trung bình | 6 buổi × 1 giờ × 4 người = 24 person-hours. |
 | **Ẩn-02** | Chuẩn bị và làm sạch dữ liệu mẫu (`seed data`) | Nguyễn Thùy Dương & Nguyễn Thành Long | 5 | 8 | 11 | 8 | 1.00 | Thấp | Tạo dữ liệu giả lập tối thiểu 12 tháng liên tiếp, gồm giao dịch, danh mục và ngân sách; không dùng dữ liệu tài chính thật. |

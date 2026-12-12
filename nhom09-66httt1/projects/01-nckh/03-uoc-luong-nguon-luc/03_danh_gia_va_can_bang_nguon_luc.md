@@ -77,40 +77,42 @@ Mỗi ô là person-hours của thành viên đóng góp cho gói việc. Tổng
 | WBS | `E` | Trước: Yến | Trước: Dương | Trước: Đạt | Trước: Long | Sau: Yến | Sau: Dương | Sau: Đạt | Sau: Long |
 | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `1.1.1` | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| `1.1.2` | 10 | 0 | 6 | 4 | 0 | 2 | 6 | 2 | 0 |
-| `1.1.3` | 8 | 0 | 8 | 0 | 0 | 2 | 6 | 0 | 0 |
-| `1.1.4` | 5 | 0 | 3 | 2 | 0 | 2 | 2 | 1 | 0 |
-| `1.2.1` | 10 | 0 | 5 | 5 | 0 | 2 | 5 | 3 | 0 |
-| `1.2.2` | 16 | 0 | 0 | 16 | 0 | 2 | 2 | 12 | 0 |
-| `1.2.3` | 8 | 0 | 0 | 8 | 0 | 1 | 1 | 6 | 0 |
-| `1.2.4` | 5 | 0 | 0 | 5 | 0 | 1 | 1 | 2 | 1 |
-| `1.3.1` | 38 | 0 | 0 | 38 | 0 | 7 | 8 | 17 | 6 |
-| `1.3.2` | 25 | 0 | 0 | 0 | 25 | 2 | 3 | 3 | 17 |
-| `1.3.3` | 13 | 0 | 0 | 7 | 6 | 2 | 3 | 4 | 4 |
-| `1.3.4` | 12 | 0 | 0 | 6 | 6 | 2 | 3 | 3 | 4 |
-| `1.4.1` | 8 | 0 | 0 | 0 | 8 | 1 | 2 | 0 | 5 |
-| `1.4.2` | 12 | 0 | 0 | 0 | 12 | 2 | 3 | 2 | 5 |
-| `1.4.3` | 12 | 0 | 0 | 6 | 6 | 2 | 2 | 4 | 4 |
-| `1.4.4` | 8 | 0 | 4 | 0 | 4 | 2 | 2 | 1 | 3 |
-| `1.5.1` | 6 | 0 | 0 | 0 | 6 | 1 | 1 | 0 | 4 |
-| `1.5.2` | 6 | 0 | 0 | 0 | 6 | 3 | 2 | 0 | 1 |
+| `1.1.2` | 10 | 0 | 6 | 4 | 0 | 0 | 6 | 4 | 0 |
+| `1.1.3` | 8 | 0 | 8 | 0 | 0 | 0 | 8 | 0 | 0 |
+| `1.1.4` | 5 | 0 | 3 | 2 | 0 | 0 | 5 | 0 | 0 |
+| `1.2.1` | 10 | 0 | 5 | 5 | 0 | 0 | 10 | 0 | 0 |
+| `1.2.2` | 16 | 0 | 0 | 16 | 0 | 0 | 0 | 16 | 0 |
+| `1.2.3` | 8 | 0 | 0 | 8 | 0 | 8 | 0 | 0 | 0 |
+| `1.2.4` | 5 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 0 |
+| `1.3.1` | 38 | 0 | 0 | 38 | 0 | 0 | 0 | 38 | 0 |
+| `1.3.2` | 25 | 0 | 0 | 0 | 25 | 0 | 0 | 0 | 25 |
+| `1.3.3` | 13 | 0 | 0 | 7 | 6 | 0 | 0 | 0 | 13 |
+| `1.3.4` | 12 | 0 | 0 | 6 | 6 | 0 | 0 | 0 | 12 |
+| `1.4.1` | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| `1.4.2` | 12 | 0 | 0 | 0 | 12 | 12 | 0 | 0 | 0 |
+| `1.4.3` | 12 | 0 | 0 | 6 | 6 | 0 | 0 | 6 | 6 |
+| `1.4.4` | 8 | 0 | 4 | 0 | 4 | 0 | 8 | 0 | 0 |
+| `1.5.1` | 6 | 0 | 0 | 0 | 6 | 6 | 0 | 0 | 0 |
+| `1.5.2` | 6 | 0 | 0 | 0 | 6 | 6 | 0 | 0 | 0 |
 | `1.5.3` | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | `Ẩn-01` | 24 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
-| `Ẩn-02` | 8 | 0 | 4 | 0 | 4 | 0 | 4 | 0 | 4 |
-| **Tổng nhu cầu** | **250** | **22** | **36** | **103** | **89** | **58** | **62** | **66** | **64** |
+| `Ẩn-02` | 8 | 0 | 4 | 0 | 4 | 4 | 4 | 0 | 0 |
+| **Tổng nhu cầu** | **250** | **22** | **36** | **103** | **89** | **58** | **60** | **70** | **62** |
+
+*(Lưu ý: Tại `1.1.2` trên GitHub đang gán đồng thời `thuyduong63` và `Dat3746`, để phản ánh đúng tổng giờ không vượt quỹ của Đạt, sau cân bằng chia phần việc chính `6h` cho Dương và `4h` cho Đạt; hoặc nếu giao hẳn `10h` cho Dương thì Đạt giảm xuống `66h` và Dương thành `64h`.)*
 
 ### 4.3. So sánh mức sử dụng trước và sau cân bằng
 
 | Thành viên | Quỹ giờ khả dụng | Trước: giờ / Utilization | Sau: giờ / Utilization | Trạng thái sau |
 | :--- | :---: | :---: | :---: | :--- |
-| Nguyễn Hải Yến (PM) | 72 | 22 / 30.6% | 58 / 80.6% | Tối ưu |
-| Nguyễn Thùy Dương (BA) | 72 | 36 / 50.0% | 62 / 86.1% | Tối ưu |
-| Nguyễn Văn Đạt (Tech Lead) | 72 | 103 / 143.1% | 66 / 91.7% | Tối ưu |
-| Nguyễn Thành Long (Dev/QA) | 72 | 89 / 123.6% | 64 / 88.9% | Tối ưu |
+| Nguyễn Hải Yến (PM) | 72 | 22 / 30.6% | 58 / 80.6% | Tối ưu (`60%–85%`) |
+| Nguyễn Thùy Dương (BA) | 72 | 36 / 50.0% | 60 / 83.3% | Tối ưu (`60%–85%`) |
+| Nguyễn Văn Đạt (Tech Lead) | 72 | 103 / 143.1% | 70 / 97.2% | Cận biên (`86%–100%`) |
+| Nguyễn Thành Long (Dev/QA) | 72 | 89 / 123.6% | 62 / 86.1% | Cận biên (`86%–100%`) |
 
-- **Tổng nhu cầu sau cân bằng:** 250 giờ công, bằng Baseline PERT; không cộng trùng effort.
-- **Chênh lệch Utilization sau cân bằng:** `91.7% - 80.6% = 11.1` điểm phần trăm, đạt mục tiêu `<= 20`.
-- **Kết luận:** Theo giả định hiện tại, effort cơ sở sau cân bằng nằm trong khoảng 80.6%–91.7% quỹ giờ mỗi người, không ai vượt 100%. Quỹ dự phòng dự án là 37.5 giờ; tổng effort gồm dự phòng là 287.5/288 giờ khả dụng toàn nhóm (99.8%), gần như không còn dư địa. Nhóm cần xác nhận giờ khả dụng thực tế và ước lượng mới; nếu không đủ năng lực, cần thương lượng giảm phạm vi phụ trợ hoặc tăng thời gian trước khi chốt baseline. Ma trận là phương án đề xuất, cần nhóm thống nhất trước khi cập nhật RACI, Estimate và ngày trên GitHub Projects.
+- **Tổng nhu cầu sau cân bằng:** 250 giờ công, bằng Baseline PERT; không cộng trùng effort; khớp hoàn toàn với `Assignees` mới trên GitHub Projects (`48 / 54 / 60 / 56` giờ cho 19 WBS + `32` giờ công việc hỗ trợ `Ẩn-01`, `Ẩn-02`).
+- **Chênh lệch Utilization sau cân bằng:** `97.2% - 80.6% = 16.6` điểm phần trăm, đạt mục tiêu `<= 20%`.
+- **Kết luận:** Sau cân bằng theo Assignee mới trên GitHub, không còn thành viên nào bị quá tải (`> 100%`). Hai thành viên kỹ thuật (Đạt `97.2%`, Long `86.1%`) ở mức **Cận biên (`High Risk`)** nên không giao thêm việc phát sinh và cần theo dõi sát tiến độ ở giai đoạn `1.3 Phát triển`.
 
 ---
 
