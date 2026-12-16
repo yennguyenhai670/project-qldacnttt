@@ -24,11 +24,10 @@
 | `1.4.3` | Sửa lỗi và thu thập phản hồi | [#16](https://github.com/yennguyenhai670/project-qldacnttt/issues/16) | `1.4 - Kiểm thử và đánh giá` | `Dat3746`, `ThanhLong2311` | 12 | 12/01/2027 | 18/01/2027 | `#15` | In Progress |
 | `1.4.4` | Đánh giá độ chính xác dự đoán | [#24](https://github.com/yennguyenhai670/project-qldacnttt/issues/24) | `1.4 - Kiểm thử và đánh giá` | `thuyduong63` | 8 | 12/01/2027 | 19/01/2027 | `#23` | Todo |
 | `1.5.1` | Viết tài liệu hướng dẫn | [#18](https://github.com/yennguyenhai670/project-qldacnttt/issues/18) | `1.5 - Đóng gói và bàn giao` | `yennguyenhai670` | 6 | 15/01/2027 | 19/01/2027 | `#16` | Todo |
-| `1.5.2` | Chuẩn bị báo cáo và slide | [#19](https://github.com/yennguyenhai670/project-qldacnttt/issues/19) | `1.5 - Đóng gói và bàn giao` | `yennguyenhai670` | 6 | 15/01/2027 | 21/01/2027 | `#24` | Todo |
+| `1.5.2` | Chuẩn bị bài báo cáo và slide | [#19](https://github.com/yennguyenhai670/project-qldacnttt/issues/19) | `1.5 - Đóng gói và bàn giao` | `yennguyenhai670` | 6 | 15/01/2027 | 21/01/2027 | `#24` | Todo |
 | `1.5.3` | Tổng hợp hồ sơ và demo cuối | [#20](https://github.com/yennguyenhai670/project-qldacnttt/issues/20) | `1.5 - Đóng gói và bàn giao` | `yennguyenhai670` | 8 | 20/01/2027 | 22/01/2027 | `#18`, `#19` | Todo |
 
 ## Kết luận đối chiếu
-
 - Có đủ 19 Issue WBS Cấp 3.
 - 4 Issue chưa có Assignee: #21, #22, #23, #24.
 - 19/19 Issue có Milestone.
