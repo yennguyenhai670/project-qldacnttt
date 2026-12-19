@@ -66,26 +66,41 @@ Không đưa các hạng mục ngoài phạm vi như mô hình AI/ML phức tạ
 
 Phân bổ nhu cầu giờ công theo thành viên trong phương án trước/sau cân bằng được trình bày tại `03_danh_gia_va_can_bang_nguon_luc.md`. Tổng nhu cầu trước và sau cân bằng đều bằng Baseline 250 giờ; 37.5 giờ dự phòng là quỹ cấp dự án, không cộng vào tải giao việc cơ sở của từng thành viên.
 
-## 4. Ước lượng tài nguyên phi nhân sự và dự toán chi phí giả định
+## 4. Ước lượng tài nguyên phi nhân sự và dự toán quy đổi
 
 ### 4.1. Tài nguyên phi nhân sự theo giai đoạn
 
 | Nhóm giai đoạn | Thiết bị / Compute cần dùng | Phần mềm / Dữ liệu | Chi phí trực tiếp dự kiến |
 | :--- | :--- | :--- | :---: |
 | `1.1`–`1.2` Phân tích & Thiết kế | Laptop cá nhân; không cần GPU rời | VS Code, Draw.io/Mermaid, GitHub | 0 VNĐ |
-| `1.3`–`1.4` Phát triển & Kiểm thử | Laptop cá nhân chạy local server/database | Stack open-source, trình duyệt, seed data giả lập | 0 VNĐ |
-| `1.5` Đóng gói & Demo | Laptop cá nhân và thiết bị trình chiếu sẵn có | GitHub, trình duyệt, PDF/slide | 0 VNĐ |
+| `1.3`–`1.4` Phát triển & Kiểm thử | Laptop cá nhân chạy local server/SQLite; cloud thử nghiệm không bắt buộc và chỉ dùng gói miễn phí đã xác nhận hạn mức | Stack open-source, trình duyệt, API nội bộ, seed data giả lập; ghi dung lượng dataset sau khi tạo và kiểm tra điều kiện giấy phép nếu dùng nguồn ngoài | 0 VNĐ |
+| `1.5` Đóng gói & Demo | Laptop cá nhân và thiết bị trình chiếu sẵn có; không yêu cầu hosting trả phí | GitHub, trình duyệt, PDF/slide | 0 VNĐ |
 
-### 4.2. Dự toán chi phí quy đổi giả định
+### 4.2. Giá trị nguồn lực quy đổi và ngân sách tiền mặt
 
-*(Đơn giá nhân công 50.000 VNĐ/giờ chỉ là giả định phục vụ bài tập; không phải tiền lương hoặc khoản nhóm phải chi.)*
+*Đơn giá nhân công 50.000 VNĐ/giờ chỉ là giả định để quy đổi giá trị effort phục vụ bài tập; đây không phải tiền lương hoặc khoản tiền mặt nhóm phải chi. Ngân sách tiền mặt được tổng hợp riêng ở bảng dưới.*
 
-| Khoản mục | Khối lượng | Đơn giá giả định | Thành tiền |
+**Giá trị effort quy đổi (không phải ngân sách tiền mặt):**
+
+| Khoản mục | Khối lượng | Đơn giá quy đổi giả định | Giá trị quy đổi |
 | :--- | :---: | :---: | :---: |
 | Nhân công cơ sở (`Baseline Effort`) | 250 giờ | 50.000 VNĐ/giờ | 12.500.000 VNĐ |
-| Hạ tầng, API, tên miền | Dùng môi trường local/công cụ miễn phí | — | 0 VNĐ |
 | Nhân công dự phòng (15%) | 37.5 giờ | 50.000 VNĐ/giờ | 1.875.000 VNĐ |
-| **Tổng dự toán quy đổi gồm dự phòng** | **287.5 giờ** | — | **14.375.000 VNĐ** |
+| **Tổng giá trị effort quy đổi** | **287.5 giờ** | — | **14.375.000 VNĐ** |
+
+**Ngân sách tiền mặt dự kiến (đơn vị thống nhất: VNĐ):**
+
+| Khoản mục | Cơ sở dự toán | Dự kiến |
+| :--- | :--- | :---: |
+| Máy tính, thiết bị và Internet | Dùng thiết bị/kết nối cá nhân sẵn có; chỉ ghi phần chi phí tăng thêm của dự án nếu có | 0 VNĐ |
+| Phần mềm, IDE, framework và thư viện | Ưu tiên công cụ miễn phí/mã nguồn mở; chưa dự kiến giấy phép trả phí | 0 VNĐ |
+| Cloud thử nghiệm, GPU và lưu trữ | Chạy local; cloud/gói lưu trữ trả phí không bắt buộc | 0 VNĐ |
+| API bên thứ ba | Không dùng API trả phí trong baseline | 0 VNĐ |
+| Dataset, khảo sát và in ấn | Dữ liệu tự tạo, khảo sát trực tuyến; chưa mua dataset ngoài | 0 VNĐ |
+| Hosting và tên miền | Không triển khai production/hosting trả phí trong phạm vi | 0 VNĐ |
+| **Tổng chi phí tiền mặt cơ sở** | **Baseline local, công cụ miễn phí và dữ liệu tự tạo** | **0 VNĐ** |
+| **Dự phòng ngân sách (15%)** | **15% × tổng chi phí tiền mặt cơ sở** | **0 VNĐ** |
+| **Tổng ngân sách tiền mặt gồm dự phòng** | **Tổng cơ sở + dự phòng; cập nhật nếu có phát sinh** | **0 VNĐ** |
 
 ---
 

@@ -21,6 +21,15 @@
 
 Vai trò và đầu việc chi tiết cần đọc cùng ma trận RACI. Phân công đầu việc không đồng nghĩa với việc các thành viên còn lại không có năng lực hỗ trợ.
 
+**Quỹ giờ nhân lực (giả định lập kế hoạch):** Giờ rảnh dưới đây là số giờ/tuần còn lại sau lịch học, thi và việc cá nhân; mỗi thành viên cần đối chiếu lịch thực tế và xác nhận trước khi chốt baseline. Focus Factor 0,75 được áp dụng thống nhất để quy đổi sang giờ làm việc tập trung khả dụng.
+
+| Thành viên | Vai trò chính | Giờ rảnh/tuần sau lịch học, thi (giả định) | Focus Factor | Giờ khả dụng/tuần |
+| :--- | :--- | :---: | :---: | :---: |
+| Nguyễn Hải Yến | PM | 8 | 0,75 | 6 |
+| Nguyễn Thùy Dương | BA | 8 | 0,75 | 6 |
+| Nguyễn Văn Đạt | Tech Lead / BA | 8 | 0,75 | 6 |
+| Nguyễn Thành Long | Developer / QA | 8 | 0,75 | 6 |
+
 ### 1.2. RBS 2 — Hạ tầng tính toán và thiết bị (Hardware / Compute)
 
 | Tài nguyên | Nhu cầu lập kế hoạch | Đơn vị theo dõi | Tình trạng và cơ sở |
@@ -28,7 +37,9 @@ Vai trò và đầu việc chi tiết cần đọc cùng ma trận RACI. Phân c
 | Máy phát triển cá nhân | 01 máy/thành viên; CPU x64 tối thiểu 2 nhân, RAM tối thiểu 8 GB, khoảng trống lưu trữ tối thiểu 10 GB. GPU tích hợp đủ cho ứng dụng web. | 4 máy; CPU/RAM; GB trống; giờ sử dụng | Cấu hình tối thiểu dự kiến cho IDE, runtime local và trình duyệt; chưa kiểm kê máy thực tế. Xác nhận từng máy trước khi chốt stack. |
 | Môi trường phát triển | Trình duyệt hiện đại, Git, IDE và runtime phù hợp stack được nhóm thống nhất. | 4 môi trường cá nhân | Phiên bản hệ điều hành/runtime hiện có của từng thành viên chưa được ghi nhận. |
 | Môi trường chạy thử/demo | Một máy local hoặc máy nội bộ chạy Frontend, Backend/API và cơ sở dữ liệu. | 1 môi trường demo; số giờ chạy thử | Đúng định hướng local/nội bộ trong tuyên bố phạm vi; không yêu cầu server nhiều máy. |
-| GPU/Cloud/VPS/hosting | Không yêu cầu GPU, VPS hoặc hosting trả phí; hai phương pháp thống kê baseline chạy bằng CPU local. | 0 giờ GPU; 0 tháng thuê dự kiến | Trung bình trượt và trung bình trượt có trọng số chỉ cần phép tính số học trên dữ liệu theo tháng; mô hình AI/ML phức tạp ngoài baseline. |
+| Cloud thử nghiệm | Không bắt buộc; ưu tiên chạy thử trên máy local/máy nội bộ. Nếu cần kiểm tra khả năng truy cập từ xa, chỉ dùng gói miễn phí sau khi xác nhận hạn mức, thời hạn và không nhập dữ liệu nhạy cảm. | 0 giờ cloud trả phí dự kiến; ghi số giờ nếu phát sinh thử nghiệm | Prototype không phụ thuộc cloud. Mọi thử nghiệm có thể phát sinh phí cần được PM duyệt và cập nhật dự toán VNĐ trước khi bật dịch vụ. |
+| Hệ quản trị CSDL và lưu trữ | SQLite theo stack local đề xuất; lưu file CSDL và dữ liệu seed trên máy/repo riêng tư phù hợp, không đưa dữ liệu cá nhân thật lên kho mã nguồn. | 1 CSDL demo; dung lượng file theo MB; bản sao lưu trước mốc demo | SQLite chưa được nhóm chốt. Nếu đổi DBMS hoặc nơi lưu trữ, cập nhật yêu cầu cài đặt, dung lượng, quyền truy cập và chi phí. |
+| GPU/VPS/hosting | Không yêu cầu GPU, VPS hoặc hosting trả phí; hai phương pháp thống kê baseline chạy bằng CPU local. | 0 giờ GPU; 0 tháng thuê dự kiến | Trung bình trượt và trung bình trượt có trọng số chỉ cần phép tính số học trên dữ liệu theo tháng; mô hình AI/ML phức tạp ngoài baseline. |
 | Thiết bị khảo sát/thu thập | Máy tính/điện thoại cá nhân để điền biểu mẫu hoặc phỏng vấn; không cần thiết bị đo chuyên dụng. | Số phản hồi; số buổi khảo sát | Số người tham gia và hình thức khảo sát cần được nhóm ghi lại khi thực hiện. |
 
 **Kiểm tra khả thi:** Cấu hình 2 nhân/8 GB RAM/10 GB trống là ngưỡng lập kế hoạch ban đầu, không phải yêu cầu kiểm chứng của stack cụ thể. Nếu máy thành viên thấp hơn, nhóm thử chạy riêng từng thành phần, giảm dữ liệu mẫu hoặc dùng máy nội bộ khác; không mặc định mua/nâng cấp thiết bị.
@@ -39,12 +50,14 @@ Vai trò và đầu việc chi tiết cần đọc cùng ma trận RACI. Phân c
 | :--- | :--- | :--- | :--- |
 | Quản lý mã nguồn | Git và GitHub | 1 kho nhóm; 4 thành viên | Kho và nhánh nhóm đang được sử dụng. Mỗi thành viên cần dùng tài khoản cá nhân và có quyền phù hợp. |
 | Theo dõi công việc | GitHub Projects; có thể dùng Excel/Microsoft Project nếu nhóm thống nhất | 1 project/bảng theo dõi | Cập nhật Estimate và ngày theo kế hoạch Task 02; xác nhận công cụ thực tế của nhóm. |
-| Soạn thảo/lập mô hình | VS Code, Draw.io, Mermaid, Excel/Microsoft Project | Tối đa 4 máy cá nhân | Công cụ đề xuất theo nhu cầu; xác nhận công cụ đã cài và phiên bản. Ưu tiên bản miễn phí. |
-| Stack ứng dụng (đề xuất) | Frontend HTML/CSS/JavaScript; Backend Node.js/Express; SQLite | 1 stack local | Baseline đề xuất để minh họa, chưa khẳng định đã được nhóm chốt. Nếu đổi stack, cập nhật runtime, yêu cầu phần cứng và chi phí. |
+| Soạn thảo/lập mô hình | Draw.io, Mermaid, Excel/Microsoft Project | Tối đa 4 máy cá nhân | Công cụ đề xuất theo nhu cầu; xác nhận công cụ đã cài và phiên bản. Ưu tiên bản miễn phí. |
+| IDE và công cụ lập trình | VS Code; Git/GitHub để quản lý mã nguồn | 1 IDE/môi trường mỗi thành viên; 1 kho nhóm | VS Code và GitHub là công cụ đề xuất/đang dùng theo hồ sơ hiện tại; xác nhận phiên bản, quyền truy cập và điều khoản tài khoản trước khi chốt. |
+| Stack ứng dụng và framework | Frontend HTML/CSS/JavaScript; Backend Node.js/Express; SQLite | 1 stack local | Baseline đề xuất để minh họa, chưa khẳng định đã được nhóm chốt. Ghi phiên bản runtime/framework và thư viện thực dùng trong hướng dẫn; nếu đổi stack, cập nhật phần cứng và chi phí. |
 | API bên thứ ba | Không dự kiến dùng API trả phí hoặc API ngân hàng | 0 token trả phí dự kiến | Tránh khóa API/chi phí phát sinh; dùng logic nội bộ của ứng dụng. |
-| Dữ liệu demo/kiểm thử | Dữ liệu giả lập do nhóm tự tạo: tài khoản demo, danh mục, giao dịch thu/chi, ngân sách, cảnh báo và chi tiêu theo tháng | Tối thiểu 12 tháng liên tiếp; số giao dịch theo tháng cần đủ để tạo lịch sử chi tiêu | Dùng kiểm tra nghiệp vụ và đánh giá dự đoán; 3 tháng cuối làm tập kiểm thử theo thứ tự thời gian; không chứa dữ liệu tài chính thật hoặc dữ liệu định danh nhạy cảm. |
+| Dữ liệu demo/kiểm thử | Dữ liệu giả lập do nhóm tự tạo: tài khoản demo, danh mục, giao dịch thu/chi, ngân sách, cảnh báo và chi tiêu theo tháng | Tối thiểu 12 tháng liên tiếp; ghi số bản ghi và dung lượng file (MB) sau khi tạo | Dùng kiểm tra nghiệp vụ và đánh giá dự đoán; 3 tháng cuối làm tập kiểm thử theo thứ tự thời gian; không chứa dữ liệu tài chính thật hoặc dữ liệu định danh nhạy cảm. Quy mô/dung lượng thực tế hiện chưa có, cần đo trên fixture/seed trước khi chốt. |
+| Giấy phép và nguồn dữ liệu | Baseline dùng dữ liệu tổng hợp do nhóm tự tạo, không lấy từ tài khoản hoặc giao dịch thật | Ghi nguồn, chủ sở hữu, giấy phép/điều khoản và phạm vi sử dụng cho từng nguồn ngoài (nếu có) | Dữ liệu tự tạo không cần giấy phép dataset bên thứ ba; nếu bổ sung dataset ngoài, chỉ dùng khi giấy phép cho phép mục đích học tập/nghiên cứu và lưu URL, phiên bản, điều kiện ghi công/tái phân phối. |
 | Khảo sát yêu cầu | Biểu mẫu hoặc phỏng vấn ngắn với sinh viên | Số phản hồi chưa chốt | Ghi ngày, số mẫu, câu hỏi và kết quả tổng hợp trong hồ sơ yêu cầu; không thu thập số tài khoản, mật khẩu hay sao kê thật. |
-| Thư viện/phụ thuộc | Thư viện cần thiết theo stack sau khi thống nhất | Số package chưa xác định | Ưu tiên mã nguồn mở, ghi phiên bản và cách cài đặt trong hướng dẫn; kiểm tra giấy phép và tránh phụ thuộc không cần thiết. |
+| Thư viện/phụ thuộc | Framework và package tối thiểu cần cho stack sau khi thống nhất | Số package/phiên bản ghi trong manifest sau khi cài đặt | Ưu tiên mã nguồn mở; kiểm tra giấy phép từng thư viện, ghi phiên bản và cách cài đặt trong hướng dẫn; tránh phụ thuộc không cần thiết. |
 
 **Cách chuẩn bị dữ liệu mẫu:** Tạo dữ liệu giả lập gồm tối thiểu 12 tháng liên tiếp, có giao dịch thu/chi bình thường và các trường hợp ngân sách chưa đạt ngưỡng, đạt ngưỡng cảnh báo, vượt ngân sách; bảo đảm có tổng chi theo tháng để chạy hai phương pháp dự đoán và đánh giá trên 3 tháng cuối. Lưu fixture/seed trong repo nếu phù hợp; dữ liệu mẫu không được sao chép từ tài khoản hoặc giao dịch thật của thành viên.
 
@@ -52,13 +65,15 @@ Vai trò và đầu việc chi tiết cần đọc cùng ma trận RACI. Phân c
 
 | Hạng mục | Dự toán ban đầu | Cơ sở tính và cách kiểm soát |
 | :--- | :---: | :--- |
-| Máy tính, điện thoại và Internet cá nhân | 0 VNĐ chi phí tăng thêm dự kiến | Tạm giả định thành viên dùng thiết bị/kết nối sẵn có; xác nhận nếu có chi phí phát sinh. |
-| Phần mềm và công cụ | 0 VNĐ dự kiến | Chỉ chọn công cụ miễn phí/mã nguồn mở hoặc tài khoản sẵn có; xác nhận giấy phép và hạn mức trước khi sử dụng. |
-| Cloud, GPU, VPS, hosting, tên miền | 0 VNĐ dự kiến | Phạm vi chạy local/máy nội bộ, không cần dịch vụ trả phí. |
-| API bên thứ ba | 0 VNĐ dự kiến | Không dùng API trả phí trong baseline; nếu bổ sung phải nêu hạn mức và phương án thay thế miễn phí. |
-| Dữ liệu, khảo sát, in ấn | Chưa xác định; mục tiêu không phát sinh chi phí | Dùng dữ liệu giả lập và khảo sát trực tuyến/trao đổi; ghi nhận riêng nếu in ấn hoặc có khoản chi thực tế. |
-| Nhân công quy đổi giả định | Chưa tính thành tiền tại tài liệu này | `Chi phí nhân công = Σ (E theo vai trò × đơn giá giả định/giờ)`. Tổng giờ E và đơn giá giả định được thống nhất/ghi tại bảng PERT, không tính là tiền mặt nhóm phải trả. |
-| Quỹ dự phòng rủi ro | Tạm dùng 15% tổng E | `Contingency Reserve = 15% × tổng E`; nằm trong khoảng 10%–20% theo yêu cầu. Tách riêng trong bảng PERT/dự toán, không cộng ẩn vào giờ từng gói việc. |
+| Máy tính, điện thoại và Internet cá nhân | 0 VNĐ chi phí tăng thêm dự kiến | Tạm giả định thành viên dùng thiết bị/kết nối sẵn có; cập nhật bằng số tiền VNĐ nếu phát sinh khoản tăng thêm cho dự án. |
+| Phần mềm, IDE, framework và thư viện | 0 VNĐ dự kiến | Chỉ chọn công cụ miễn phí/mã nguồn mở hoặc tài khoản sẵn có; xác nhận giấy phép và hạn mức. Mọi giấy phép trả phí phải ghi số lượng × đơn giá bằng VNĐ. |
+| Cloud thử nghiệm, GPU, VPS, hosting và tên miền | 0 VNĐ dự kiến | Phạm vi chạy local/máy nội bộ, không cần dịch vụ trả phí. Nếu bật dịch vụ có phí, ghi gói, thời hạn và tổng dự kiến bằng VNĐ trước khi sử dụng. |
+| API bên thứ ba | 0 VNĐ dự kiến | Không dùng API trả phí trong baseline; nếu bổ sung, ghi hạn mức sử dụng và tổng phí dự kiến bằng VNĐ, kèm phương án thay thế miễn phí. |
+| Dữ liệu, khảo sát và in ấn | 0 VNĐ dự kiến với dữ liệu tự tạo/khảo sát trực tuyến; chi phí dataset ngoài chưa phát sinh | Chỉ dùng dataset ngoài khi giấy phép hợp lệ; ghi phí cấp phép/mua dữ liệu bằng VNĐ nếu có. Ghi riêng số tiền VNĐ thực tế cho khảo sát hoặc in ấn nếu phát sinh. |
+| Tổng chi phí tiền mặt dự kiến | 0 VNĐ theo baseline local, miễn phí và dữ liệu tự tạo | Tổng hợp các khoản chi dự kiến/thực tế nêu trên; chỉ cộng các chi phí có xác nhận, tất cả quy đổi và ghi thống nhất bằng VNĐ. |
+| Nhân công quy đổi giả định (ngoài ngân sách tiền mặt) | Chưa quy đổi thành tiền; đơn giá VNĐ/giờ chưa được nhóm thống nhất | Nếu cần báo cáo giá trị nguồn lực, tính `Σ (E theo vai trò × đơn giá giả định VNĐ/giờ)` và ghi riêng, không coi là khoản tiền mặt nhóm phải trả hoặc cộng vào tổng chi phí dự án. |
+| Quỹ dự phòng ngân sách | 0 VNĐ theo baseline hiện tại (15% × 0 VNĐ chi phí tiền mặt dự kiến) | `Dự phòng ngân sách = 15% × tổng chi phí tiền mặt dự kiến (VNĐ)`; tách riêng khỏi chi phí cơ sở. Khi dự toán chi phí thay đổi, tính lại dự phòng theo VNĐ và PM xác nhận trước khi chốt. |
+| Quỹ dự phòng thời gian/effort | Tạm dùng 15% tổng E | `Dự phòng thời gian = 15% × tổng E`; tách riêng trong bảng PERT, không cộng ẩn vào giờ từng gói việc. Khoản này là giờ/effort, không phải tiền ngân sách. |
 
 `0 VNĐ dự kiến` là mục tiêu lập kế hoạch, không phải xác nhận đã thanh toán hoặc bảo đảm không phát sinh chi phí. Khi có chi phí thực tế, ghi rõ hạng mục, đơn giá, số lượng, người xác nhận và phương án miễn phí/thay thế.
 
