@@ -5,7 +5,7 @@
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Người phụ trách chính:** Nguyễn Thành Long (`2451160807`)
 
-> **Cơ sở tính:** Phân bổ dưới đây là person-hours trong tổng `E = 250` giờ của bảng PERT, không phải giờ lịch. Quỹ khả dụng giả định là 72 giờ/người theo thống nhất của nhóm. Phân bổ trước cân bằng giao toàn bộ giờ cho người `R` (các gói có hai `R` chia đều, chênh lệch làm tròn ghi ở bảng); sau cân bằng tính thêm giờ rà soát/điều phối của PM, rà nghiệp vụ của BA và hỗ trợ tích hợp. Đây là phương án đề xuất để nhóm duyệt, không phải chấm công thực tế.
+> **Cơ sở tính:** Phân bổ dưới đây là person-hours trong tổng `E = 250` giờ của bảng PERT, không phải giờ lịch. Quỹ khả dụng giả định là 72 giờ/người theo thống nhất của nhóm. Phân bổ trước cân bằng giao toàn bộ giờ cho người `R` (các gói có hai `R` chia đều, chênh lệch làm tròn ghi ở bảng); sau cân bằng phản ánh phương án điều chuyển `Assignees` đã cập nhật trên GitHub Projects (Task 02) để loại bỏ quá tải mà không làm tăng tổng `E = 250` giờ. Đây là kế hoạch phân bổ để nhóm theo dõi và cập nhật khi có lịch thực tế, không phải chấm công.
 
 ---
 
@@ -31,26 +31,45 @@ Trước điều chỉnh, giờ của mỗi gói được tính cho người ch�
 
 ## 2. Đánh giá khoảng trống kỹ năng (Skill Gap) & Điểm nghẽn đơn điểm (SPOF)
 
+Để tránh nhầm lẫn hai loại rủi ro nhân sự trong quản lý dự án, nhóm phân biệt rõ:
+
+- **Skill Gap (Khoảng trống kỹ năng):** Mức kỹ năng hiện tại của người phụ trách **thấp hơn** mức kỹ năng gói công việc WBS yêu cầu.
+- **SPOF (Single Point of Failure — Điểm nghẽn đơn điểm):** Gói công việc quan trọng **chỉ có 1 người làm được hoặc nắm chính**, chưa có người dự phòng (`Backup`).
+
 ### 2.1. Các Skill Gap cần lưu ý
 
-Mức hiện tại dưới đây là **giả định sơ bộ theo vai trò**, cần được từng thành viên tự đánh giá/xác nhận theo thang kỹ năng tại tài liệu `01_co_cau_va_nang_luc_nguon_luc.md`.
+Mức hiện tại dưới đây đối chiếu theo bảng kỹ năng ban đầu (`*` tạm tính) trong `01_co_cau_va_nang_luc_nguon_luc.md`; mỗi thành viên cần tự xác nhận điểm thực tế trước khi chốt baseline.
 
-| Gói WBS | Kỹ năng yêu cầu | Người phụ trách | Mức hiện tại / Yêu cầu | Biện pháp khắc phục |
+| Gói WBS | Kỹ năng yêu cầu | Người phụ trách (sau cân bằng) | Mức hiện tại / Yêu cầu | Biện pháp xử lý (theo 5 nhóm biện pháp) |
 | :--- | :--- | :--- | :---: | :--- |
-| `1.3.1` | Backend, REST API và kết nối cơ sở dữ liệu | Nguyễn Văn Đạt | 3/5 / 4/5 *(tạm tính)* | Chốt API contract và sơ đồ dữ liệu trước khi code; Long rà soát test API, Đạt hướng dẫn cách chạy/debug để có người hỗ trợ khi cần. |
-| `1.3.2` | Frontend responsive, biểu mẫu và Dashboard | Nguyễn Thành Long | 3/5 / 4/5 *(tạm tính)* | Chia giao diện thành các màn hình nhỏ, làm prototype sớm; Đạt hỗ trợ rà soát tích hợp API, Dương rà soát luồng nghiệp vụ. |
-| `1.3.3` | Tích hợp dữ liệu và logic cảnh báo ngân sách | Đạt & Long | 3/5 / 4/5 *(tạm tính)* | Thống nhất ví dụ dữ liệu và ngưỡng cảnh báo; cùng viết test cho trường hợp dưới ngưỡng, đạt ngưỡng và vượt ngân sách. |
-| `1.3.4`, `1.4.4` | Dự đoán chuỗi thời gian cơ bản, MAE/RMSE và kiểm thử theo thời gian | Đạt, Dương & Long | 2–3/5 / 4/5 *(tạm tính)* | Ghép cặp chốt công thức và bộ dữ liệu; BA rà soát cách chia tập, Long kiểm thử kết quả hiển thị, Tech Lead rà soát phép tính và tích hợp. |
-| `1.4.2` | Kiểm thử chức năng, giao diện và ghi nhận lỗi | Nguyễn Thành Long | 3/5 / 4/5 *(tạm tính)* | Dương rà soát test theo yêu cầu nghiệp vụ; Yến hỗ trợ theo dõi lỗi, mức độ ưu tiên và quyết định phạm vi xử lý. |
+| `1.3.1` | Backend, REST API và kết nối cơ sở dữ liệu | Nguyễn Văn Đạt | 3/5 / 4/5 *(tạm tính)* | **Ghép cặp & Đào tạo ngắn:** Chốt API contract và ERD trước khi code; tổ chức buổi rà API nội bộ cùng Long. **Cộng giờ PERT:** `P = 48h` (`σ = 3.33h`). **Backup:** Long kiểm thử API theo tài liệu. |
+| `1.3.2` | Frontend responsive, biểu mẫu và Dashboard | Nguyễn Thành Long | 3/5 / 4/5 *(tạm tính)* | **Ghép cặp & Cộng giờ PERT:** Chia nhỏ 6 màn hình, làm prototype sớm; Đạt hỗ trợ rà tích hợp API, Dương rà luồng nghiệp vụ; `P = 31h` (`σ = 2.00h`). |
+| `1.3.3` | Tích hợp dữ liệu và logic cảnh báo ngân sách | Nguyễn Thành Long *(Đạt phối hợp kỹ thuật)* | FE 3/5, BE 2/5 / 4/5 *(tạm tính)* | **Ghép cặp & Đào tạo ngắn:** Thống nhất API contract, ví dụ ngưỡng cảnh báo (an toàn / 80% / vượt 100%) trước khi tích hợp; Đạt hướng dẫn luồng BE. **Cộng giờ PERT:** `P = 17h`. |
+| `1.3.4` | Lập trình & tích hợp dự đoán chuỗi thời gian (MA/WMA) | Nguyễn Thành Long *(Đạt & Dương hỗ trợ)* | 2/5 / 4/5 *(tạm tính)* | **Đào tạo ngắn & Ghép cặp:** Chốt công thức MA/WMA `1:2:3` và cửa sổ 3 tháng với Dương (3/5) và Đạt (3/5) trước khi code. **Cộng giờ PERT:** `P = 16h`. |
+| `1.4.2` | Kiểm thử chức năng, giao diện và ghi nhận lỗi | Nguyễn Hải Yến *(sau cân bằng; Long hỗ trợ kịch bản test)* | 3/5 / 4/5 *(tạm tính)* | **Điều chuyển phân công & Ghép cặp:** Chuyển đầu mối chạy test từ Long sang Yến (QA 3/5) để giảm tải kỹ thuật; dùng checklist/test case chuẩn do Dương (3/5) lập ở `1.4.1`, Long hỗ trợ tái hiện bug giao diện. |
+| `1.4.4` | Đánh giá độ chính xác dự đoán (MAE/RMSE) theo thời gian | Nguyễn Thùy Dương *(sau cân bằng; Long & Đạt hỗ trợ kỹ thuật)* | 3/5 / 4/5 *(tạm tính)* | **Điều chuyển phân công & Đào tạo ngắn:** Chuyển đầu mối đánh giá sang Dương (chuỗi thời gian 3/5) đúng thế mạnh phân tích; thống nhất cách chia tập test 3 tháng cuối và kiểm chứng chéo công thức cùng Đạt (3/5). |
 
 ### 2.2. Single Point of Failure (Điểm nghẽn đơn điểm)
 
-| Gói WBS trọng yếu | Thành viên nắm chính | Rủi ro nếu thành viên bận/ốm | Phương án dự phòng (`Backup`) |
-| :--- | :--- | :--- | :--- |
-| `1.3.1` Backend & API | Nguyễn Văn Đạt | Backend hoặc hợp đồng API chậm, ảnh hưởng tích hợp và kiểm thử | Đạt cập nhật README/API contract và hướng dẫn chạy local; Long có thể hỗ trợ kiểm tra API theo tài liệu, Dương rà soát tính đúng nghiệp vụ. |
-| `1.3.2` Frontend Web | Nguyễn Thành Long | Giao diện demo hoặc luồng thao tác chính bị chậm | Long chia nhỏ giao diện, push thường xuyên; Đạt hỗ trợ kết nối API, Yến/Dương có thể rà soát nội dung và luồng sử dụng. |
-| `1.3.3` Tích hợp và cảnh báo | Đạt & Long | Lỗi ghép frontend/backend hoặc tính sai trạng thái ngân sách | Dùng API contract, seed data và test case chung; nếu một người vắng, người còn lại có thể tiếp tục theo checklist tích hợp. |
-| `1.3.4` Dự đoán chi tiêu | Nguyễn Văn Đạt & Nguyễn Thành Long | Sai công thức, thiếu dữ liệu lịch sử hoặc không tích hợp được kết quả lên web | Ghi rõ công thức/cửa sổ 3 tháng, có test dữ liệu cố định và hướng dẫn chạy; BA rà soát dữ liệu và phương pháp. |
+Chỉ liệt kê các gói kỹ thuật/trọng yếu **có 1 thành viên nắm chính** sau cân bằng tải trên GitHub Projects:
+
+| Gói WBS trọng yếu | Thành viên nắm chính | Rủi ro nếu thành viên bận/ốm | Người dự phòng (`Backup`) | Phương án đảm bảo khả năng thay thế |
+| :--- | :--- | :--- | :--- | :--- |
+| `1.2.2` Kiến trúc & CSDL | Nguyễn Văn Đạt | Chậm sơ đồ kiến trúc, ERD 5 bảng và API contract làm tắc `1.3.1` | Nguyễn Thành Long *(CSDL 3/5)* | Đạt chia sẻ sớm bản nháp ERD/API contract trên repo để Long rà soát; nếu Đạt vắng, Long có thể duy trì thảo luận schema cùng Dương. |
+| `1.3.1` Backend & API | Nguyễn Văn Đạt | Backend hoặc API chậm, ảnh hưởng tích hợp và kiểm thử | Nguyễn Thành Long *(BE 2/5, CSDL 3/5)* | Đạt cập nhật README/API contract và hướng dẫn chạy local từng module; Long nắm cách chạy/kiểm tra API để tiếp quản kiểm thử cơ bản. |
+| `1.3.2` Frontend Web | Nguyễn Thành Long | Giao diện demo hoặc luồng thao tác chính bị chậm | Nguyễn Văn Đạt *(FE 3/5)* | Long chia nhỏ màn hình và push thường xuyên; Đạt có thể tiếp nối kết nối giao diện/API khi cần, Yến/Dương rà nội dung và UX. |
+| `1.3.3` Tích hợp & cảnh báo | Nguyễn Thành Long *(sau cân bằng)* | Dễ thành SPOF do giao 1 mình Long trên GitHub; lỗi ghép FE/BE hoặc sai ngưỡng cảnh báo | Nguyễn Văn Đạt *(BE 3/5, FE 3/5)* | Dùng API contract, seed data và checklist tích hợp chung; Đạt rà soát logic tính toán ở BE và sẵn sàng tiếp quản khi Long bận. |
+| `1.3.4` Dự đoán chi tiêu | Nguyễn Thành Long *(sau cân bằng)* | Dễ thành SPOF do giao 1 mình Long trên GitHub; sai công thức hoặc thiếu tích hợp UI | Nguyễn Văn Đạt *(kỹ thuật 3/5)* & Nguyễn Thùy Dương *(công thức 3/5)* | Viết tài liệu công thức/cửa sổ 3 tháng và bộ test dữ liệu cố định; Đạt backup phần lập trình, Dương backup kiểm chứng kết quả MA/WMA. |
+
+### 2.3. Tổng hợp áp dụng 5 biện pháp xử lý Skill Gap & SPOF
+
+| STT | Biện pháp | Cách Nhóm 09 áp dụng cụ thể trong dự án |
+| :-: | :--- | :--- |
+| 1 | **Ghép cặp (Pair Work)** | Đạt (CSDL `4/5`, BE `3/5`) kèm Long (`2/5` BE) khi chốt API và tích hợp `1.3.1`/`1.3.3`; Dương (`3/5`) & Đạt (`3/5`) kèm Long (`2/5`) khi làm thuật toán dự đoán `1.3.4`; Long hỗ trợ Yến chạy lại test ở `1.4.2`. |
+| 2 | **Đào tạo ngắn (Upskilling)** | Tổ chức 01–02 buổi trao đổi nội bộ ngắn (1–2 giờ) trước khi vào giai đoạn `1.3` về: API contract, cách chạy SQLite/local server, và công thức MA/WMA – MAE/RMSE trên dữ liệu giả lập. |
+| 3 | **Bố trí người dự phòng (Backup)** | Chỉ định rõ 1–2 người Backup cho 5 gói trọng yếu tại Mục 2.2 (Đạt ↔ Long cho nhóm `1.2.2`, `1.3.1`–`1.3.4`; Dương backup nghiệp vụ/công thức cho `1.3.4`). |
+| 4 | **Cộng giờ học vào PERT (`M`, `P`)** | Biên độ thời gian tự học, tra cứu tài liệu và sửa lỗi đã được tính vào ước lượng khả dĩ/bi quan trong `02_bang_uoc_luong_pert_wbs.md` (ví dụ `1.3.1`: `M=38h, P=48h`; `1.3.2`: `M=25h, P=31h`; `1.3.3`: `M=13h, P=17h`; `1.3.4`: `M=12h, P=16h`). |
+| 5 | **Điều chuyển phân công** | Điều chuyển các gói phù hợp năng lực & còn dư quỹ giờ từ 2 thành viên kỹ thuật sang PM và BA (Mục 4): chuyển `1.2.3`, `1.4.2`, `1.5.1`, `1.5.2` sang Yến; chuyển `1.1.4`, `1.2.1`, `1.2.4`, `1.4.1`, `1.4.4` sang Dương. |
 
 ---
 
@@ -64,15 +83,19 @@ Mức hiện tại dưới đây là **giả định sơ bộ theo vai trò**, c
 
 ## 4. Phương án tối ưu nguồn lực & Bảng so sánh Trước – Sau điều chỉnh
 
-### 4.1. Biện pháp điều chỉnh đề xuất
+### 4.1. Biện pháp điều chỉnh đã áp dụng
 
-- **Resource Smoothing / Chia sẻ khối lượng:** Giữ người `R` làm đầu mối và chịu trách nhiệm đầu ra; phân bổ một phần giờ trong chính `E` của gói cho công việc PM rà soát/điều phối, BA rà yêu cầu/tiêu chí và thành viên hỗ trợ tích hợp/kiểm thử. Cụ thể, ở `1.3.1`, Yến dành 7 giờ điều phối/rà soát, Dương 8 giờ rà ánh xạ yêu cầu–API, Đạt 17 giờ triển khai backend và Long 6 giờ hỗ trợ kiểm tra tích hợp; các giờ này nằm trong `E = 38`, không làm tăng tổng effort. Ở các WBS khác, phân công hỗ trợ được liệt kê trong ma trận dưới đây. Nếu nhóm thay đổi người trực tiếp chịu trách nhiệm đầu ra (`R`), cập nhật RACI/WBS tương ứng.
-- **Resource Leveling / Sắp xếp lịch:** Thực hiện theo phụ thuộc công việc: phân tích → thiết kế → phát triển → kiểm thử → bàn giao. Chuẩn bị test case và dữ liệu mẫu song song với giai đoạn phát triển; chỉ giãn các việc không nằm trên chuỗi phụ thuộc chính khi lịch thành viên bị trùng. Chưa ghi ngày cụ thể vì nhóm chưa cung cấp lịch học, ngày bắt đầu và hạn nộp đã xác nhận.
-- **Nguyên tắc cập nhật:** Nếu thay đổi người `R` trong RACI, nhóm cần thống nhất và cập nhật RACI/WBS cùng Project; việc hỗ trợ hoặc rà soát không tự động thay thế người chịu trách nhiệm chính.
+- **Resource Leveling / Điều chuyển đầu mối (`Assignee`):** Thay vì dồn quá nhiều gói thiết kế giao diện, kiểm thử và tài liệu vào Đạt/Long, nhóm giữ tổng `E = 250` giờ cố định và điều chuyển đầu mối các gói phù hợp sang hai thành viên còn dư tải trên GitHub Projects (khớp Bảng 4.2):
+  - **Nguyễn Hải Yến (PM):** Nhận đầu mối `1.2.3` (wireframe/prototype, `8h`), `1.4.2` (kiểm thử chức năng & giao diện, `12h`), `1.5.1` (tài liệu hướng dẫn, `6h`), `1.5.2` (báo cáo & slide, `6h`) và đồng phụ trách `Ẩn-02` (`4h`).
+  - **Nguyễn Thùy Dương (BA):** Nhận đầu mối `1.1.4` (`5h`), `1.2.1` (`10h`), `1.2.4` (`5h`), `1.4.1` (kịch bản kiểm thử, `8h`), `1.4.4` (đánh giá dự đoán MAE/RMSE, `8h`).
+  - **Nguyễn Văn Đạt (Tech Lead):** Giải phóng khỏi các gói giao diện/nghiệp vụ lẻ để tập trung vào `1.2.2` (kiến trúc & CSDL, `16h`), `1.3.1` (backend & API, `38h`), phối hợp `1.1.2` (`4h`) và `1.4.3` (`6h`).
+  - **Nguyễn Thành Long (Dev/QA):** Giải phóng khỏi kiểm thử chạy tay/tài liệu để tập trung vào `1.3.2` (frontend, `25h`), `1.3.3` (tích hợp & cảnh báo, `13h`), `1.3.4` (dự đoán chi tiêu, `12h`) và phối hợp sửa lỗi `1.4.3` (`6h`).
+- **Sắp xếp lịch theo phụ thuộc (`Start Date` → `Target Date`):** Thực hiện theo chuỗi phụ thuộc đã cập nhật trên GitHub Projects từ `05/12/2026` đến `22/01/2027` (`02_bang_anh_xa_wbs_issues.md`): phân tích → thiết kế → phát triển → kiểm thử → bàn giao. Giai đoạn chuẩn bị test case (`1.4.1`) và seed data (`Ẩn-02`) được lên lịch gối đầu/song song với phát triển; nhóm sẽ điều chỉnh giãn nhẹ các việc không nằm trên đường găng nếu trùng lịch thi cá nhân.
+- **Nguyên tắc kiểm soát đồng bộ:** Mọi thay đổi người `R` / `Assignee` cần được nhóm thống nhất và cập nhật đồng bộ giữa RACI, WBS và GitHub Projects; thành viên Backup (Mục 2.2) hỗ trợ rà soát nhưng không làm cộng trùng effort vào `E`.
 
 ### 4.2. Phân bổ effort theo WBS trước và sau cân bằng
 
-Mỗi ô là person-hours của thành viên đóng góp cho gói việc. Tổng bốn cột thành viên ở mỗi dòng phải bằng `E` của gói trong `02_bang_uoc_luong_pert_wbs.md`. Phân bổ sau cân bằng là đề xuất: PM/BA đóng góp giờ rà soát, điều phối và làm rõ nghiệp vụ trong effort của gói (không phải giờ làm thêm ngoài `E`); người `R` vẫn giữ vai trò đầu mối và chịu trách nhiệm đầu ra. Đạt tập trung phần kiến trúc/backend; Long tập trung frontend/kiểm thử/tài liệu.
+Mỗi ô là person-hours của thành viên đóng góp cho gói việc. Tổng bốn cột thành viên ở mỗi dòng phải bằng `E` của gói trong `02_bang_uoc_luong_pert_wbs.md`. Cột **Trước** tính theo vai trò `R` trong ma trận RACI ban đầu; cột **Sau** phản ánh phương án cân bằng `Assignees` đã cập nhật trên GitHub Projects (không cộng trùng effort giữa người chính và người hỗ trợ).
 
 | WBS | `E` | Trước: Yến | Trước: Dương | Trước: Đạt | Trước: Long | Sau: Yến | Sau: Dương | Sau: Đạt | Sau: Long |
 | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -110,7 +133,7 @@ Mỗi ô là person-hours của thành viên đóng góp cho gói việc. Tổng
 | Nguyễn Văn Đạt (Tech Lead) | 72 | 103 / 143.1% | 70 / 97.2% | Cận biên (`86%–100%`) |
 | Nguyễn Thành Long (Dev/QA) | 72 | 89 / 123.6% | 62 / 86.1% | Cận biên (`86%–100%`) |
 
-- **Tổng nhu cầu sau cân bằng:** 250 giờ công, bằng Baseline PERT; không cộng trùng effort; khớp hoàn toàn với `Assignees` mới trên GitHub Projects (`48 / 54 / 60 / 56` giờ cho 19 WBS + `32` giờ công việc hỗ trợ `Ẩn-01`, `Ẩn-02`).
+- **Tổng nhu cầu sau cân bằng:** 250 giờ công, bằng Baseline PERT; không cộng trùng effort; khớp với Bảng 4.2 gồm **`48 / 50 / 64 / 56`** giờ cho 19 gói WBS Cấp 3 (khi tách `1.1.2` là `6h` Dương / `4h` Đạt) cộng **`10 / 10 / 6 / 6`** giờ (`32` giờ công việc hỗ trợ `Ẩn-01`, `Ẩn-02`) = **`58 / 60 / 70 / 62`** giờ. *(Nếu tính trọn `10h` của `1.1.2` cho đầu mối Dương theo `03_phan_cong_va_can_bang_tai.md`, 19 WBS là `48 / 54 / 60 / 56` giờ và tổng gồm `Ẩn` là `58 / 64 / 66 / 62` giờ.)*
 - **Chênh lệch Utilization sau cân bằng:** `97.2% - 80.6% = 16.6` điểm phần trăm, đạt mục tiêu `<= 20%`.
 - **Kết luận:** Sau cân bằng theo Assignee mới trên GitHub, không còn thành viên nào bị quá tải (`> 100%`). Hai thành viên kỹ thuật (Đạt `97.2%`, Long `86.1%`) ở mức **Cận biên (`High Risk`)** nên không giao thêm việc phát sinh và cần theo dõi sát tiến độ ở giai đoạn `1.3 Phát triển`.
 
