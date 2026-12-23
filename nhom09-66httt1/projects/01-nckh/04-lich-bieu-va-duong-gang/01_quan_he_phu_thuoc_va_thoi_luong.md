@@ -89,5 +89,5 @@ Dựa trên quỹ giờ khả dụng ở Task 03 (`01_co_cau_va_nang_luc_nguon_l
 ### 2.2. Kiểm tra tính hợp lệ của mạng công việc (DAG)
 
 - [x] **Không tồn tại vòng lặp (Cycle):** Mọi quan hệ đều đi theo chiều tiến từ `1.1` → `1.2` → `1.3` → `1.4` → `1.5`, đồ thị là DAG hợp lệ.
-- [x] **Không tồn tại nút mồ côi:** Mọi gói (trừ gói khởi đầu `1.1.1`) đều có ít nhất 1 Tiền nhiệm; mọi gói (trừ gói kết thúc `1.5.3`) đều có ít nhất 1 Kế tiếp.
+- [x] **Không tồn tại nút mồ côi:** Mọi gói (trừ gói khởi đầu `1.1.1`) đều có ít nhất 1 Tiền nhiệm; mọi gói (trừ gói kết thúc `1.5.3`) đều có ít nhất 1 kế tiếp.
 - [x] **Có giải trình kỹ thuật:** Toàn bộ quan hệ `SS`, `FF` và `Lead/Lag` đều có lý do nghiệp vụ/kỹ thuật rõ ràng.
