@@ -1,5 +1,13 @@
 # 03. Biểu đồ Gantt, Giả lập nén tiến độ và Schedule Baseline
 
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
+- **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — Lớp `66HTTT1`
+- **Giảng viên hướng dẫn:** Đỗ Oanh Cường
+- **Ngày bắt đầu (`Ngày 0`):** `05/12/2026` • **Hạn chót mục tiêu (`T_mục tiêu`):** `04/03/2027` (`89` ngày lịch)
+- **Người phụ trách chính:** Nguyễn Thành Long (`2451160807`)
+
+---
+
 ## 1. Giả lập trễ 7 ngày và Nén tiến độ (Bước 6)
 
 ### 1.1. Kịch bản giả lập bắt buộc
@@ -17,13 +25,25 @@ Chọn gói kỹ thuật có độ lệch chuẩn lớn nhất trên Đường g
 | Kỹ thuật nén | Gói găng tác động | Giải pháp kỹ thuật cụ thể | Rút ngắn | Tác động Utilization / Chi phí | Rủi ro (`Rework / CP mới`) | Chọn? |
 | :--- | :--- | :--- | :---: | :--- | :--- | :---: |
 | **Fast Tracking** *(Song song hóa)* | `1.4.2`, `1.4.3` | Chốt sớm API contract & mock data để `1.4.2` chạy song song hoàn tất cùng ngày với `1.3.1` (`FF+2d → FF+0d`) và `1.4.3` đẩy sớm (`FF+3d → FF+1d`). | **−4 ngày** | Không tăng giờ công trực tiếp (`0` giờ tăng thêm) | Rủi ro phải test lại phần nhỏ nếu API thay đổi muộn; kiểm soát bằng API contract cố định. | **[x] Chọn** |
-| **Crashing** *(Thêm nguồn lực)* | `1.3.1` | Điều chuyển `Nguyễn Thùy Dương` (`Utilization` trước đó `83.3%`, đang còn dư địa) hỗ trợ `Nguyễn Văn Đạt` viết script seed DB & kiểm thử unit endpoint (~`6 giờ`), giúp rút `1.3.1` từ `52d → 47d`. | **−5 ngày** | Tải của Dương tăng `83.3% → 91.7%`; Đạt giảm `97.2% → 88.9%` (không ai `> 100%`); chi phí tiền mặt vẫn `0 VNĐ` | Cần đồng bộ git branch chặt chẽ giữa Đạt và Dương để tránh conflict code. | **[x] Chọn** |
+| **Crashing** *(Thêm nguồn lực)* | `1.3.1` | Điều chuyển `Nguyễn Thùy Dương` (`83.3%`, `60/72h`) hỗ trợ `Nguyễn Văn Đạt` phần việc phù hợp năng lực BA (`Backend 2/5`): chuẩn bị dữ liệu seed DB & kiểm thử checklist nghiệp vụ cho các endpoint theo API contract (`6 giờ` tách từ `38h` của Đạt; đã tính `~2 ngày` điều phối/bàn giao nên rút ròng `52d → 47d`). | **−5 ngày** | Dương: `60→66h` (`83.3% → 91.7%`); Đạt: `70→64h` (`97.2% → 88.9%`); Long: `62h` (`86.1%`); Yến: `58h` (`80.6%`). Chênh lệch `11.1% <= 20%`; chi phí tiền mặt `0 VNĐ`. | Cần đồng bộ git branch chặt chẽ và rà contract rõ ràng giữa Đạt và Dương để tránh xung đột. | **[x] Chọn** |
 | **Kết hợp cả 2** | `1.3.1`, `1.4.2`, `1.4.3` | Kết hợp song song hóa test-fix + hỗ trợ nhân lực cho `1.3.1`. | **−9 ngày** | Đưa `D_CP` từ **87 ngày** xuống **78 ngày** (`Z = +2.20`, `P = 98.61%`) | Nhánh `1.5.1` vẫn giữ `TF >= 1`, không phát sinh đường găng mới vượt hạn chót. | **[x] Phương án chốt khi có sự cố** |
 
-### 1.3. Kiểm tra ràng buộc sau nén tiến độ
+### 1.3. Kiểm tra ràng buộc và tính lại CPM sau nén tiến độ
+
+| Mã WBS (sau nén) | Thay đổi áp dụng | `ES` | `D` (ngày) | `EF` | `LS` | `LF` | `TF` | Găng mới? |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `1.3.1` | Trễ `+7d` rồi Crashing `−5d` (`45 → 52 → 47d`) | 15 | 47 | 62 | 15 | 62 | **0** | **Có** |
+| `1.4.2` | Fast Tracking từ `FF+2d → FF+0d` theo `1.3.1` | 48 | 14 | 62 | 48 | 62 | **0** | **Có** |
+| `1.4.3` | Fast Tracking từ `FF+3d → FF+1d` theo `1.4.2` | 56 | 7 | 63 | 56 | 63 | **0** | **Có** |
+| `1.5.1` | Giữ `FS-3d` theo `1.4.3` | 60 | 7 | 67 | 61 | 68 | 1 | Không |
+| `1.5.2` | Giữ `FS-2d` theo `1.4.3` | 61 | 7 | 68 | 61 | 68 | **0** | **Có** |
+| `1.5.3` | Giữ `FS` sau `1.5.1`, `1.5.2` | 68 | 10 | 78 | 68 | 78 | **0** | **Có** |
+
+*(Các gói trước `1.3.1` giữ nguyên `ES/EF/LS/LF/TF`; nhánh phụ trợ `1.3.2–1.3.4`, `1.4.1`, `1.4.4` vẫn có `TF >= 10` ngày.)*
+
 - [x] Tất cả hành động nén đều tác động trực tiếp vào gói nằm trên Đường găng (`1.3.1`, `1.4.2`, `1.4.3` đều có `TF = 0`).
-- [x] Đã kiểm tra ngược bảng Capacity/Utilization của Task 03: không có thành viên nào vượt `100%` (`80.6% – 91.7%`).
-- [x] Đã tính lại CPM sau khi nén: `D_CP mới = 78 ngày < 89 ngày`, không phát sinh đường găng mới vượt hạn chót.
+- [x] Đã kiểm tra ngược bảng Capacity/Utilization của Task 03: tổng vẫn giữ `250h`, không ai vượt `100%` (`80.6% – 91.7%`, chênh lệch `11.1% <= 20%`).
+- [x] Đã tính lại CPM sau khi nén: `D_CP mới = 78 ngày < 89 ngày` (`Z = +2.20`, `P = 98.61%`), không phát sinh đường găng mới vượt hạn chót.
 
 ---
 
@@ -65,6 +85,14 @@ gantt
     1.5.1 Tai lieu huong dan (TF 1d)       :w151, 2027-02-05, 7d
     1.5.2 Bao cao NCKH & Slide (Gang)      :crit, w152, 2027-02-06, 7d
     1.5.3 Ho so & Demo cuoi (Gang)         :crit, w153, 2027-02-13, 10d
+
+    section Moc ban giao & Han chot
+    M1 Hoan thanh (Ngay 15)                :milestone, m1, 2026-12-20, 0d
+    M2 Hoan thanh (Ngay 31)                :milestone, m2, 2027-01-05, 0d
+    M3 Hoan thanh (Ngay 60)                :milestone, m3, 2027-02-03, 0d
+    M4 Hoan thanh (Ngay 65)                :milestone, m4, 2027-02-08, 0d
+    M5 Demo cuoi (Ngay 80)                 :milestone, m5, 2027-02-23, 0d
+    Han chot muc tieu (Ngay 89, dem 9d)    :milestone, target, 2027-03-04, 0d
 ```
 
 ### 2.2. Bảng Schedule Baseline chốt cuối cùng (Khớp 100% CPM và Gantt)
@@ -104,6 +132,16 @@ gantt
 - [x] Mở chế độ xem **Roadmap View** trên GitHub Projects, chụp ảnh màn hình rõ nét lưu tại `images/roadmap_baseline.png`.
 
 ### 3.2. Minh chứng ảnh Roadmap View
-*(Sau khi đồng bộ ngày và nhãn `critical-path` trên GitHub Projects, lưu ảnh chụp vào `images/roadmap_baseline.png` để hiển thị bên dưới.)*
+
+Ảnh chụp màn hình **Roadmap View** trên GitHub Projects (`https://github.com/users/yennguyenhai670/projects/6/views/3`) sau khi đồng bộ `Start Date`, `Target Date`, 5 Milestone và nhãn `critical-path` cho 10 Issue găng (`#2`, `#3`, `#4`, `#6`, `#7`, `#10`, `#15`, `#16`, `#19`, `#20`):
 
 ![GitHub Projects Roadmap Baseline](images/roadmap_baseline.png)
+
+*(Ghi chú: Do khung nhìn theo quý trên trình duyệt khá rộng, các thanh mốc cuối `1.4.2`, `1.4.3`, `1.5.1–1.5.3` nằm phía bên phải ảnh; toàn bộ ngày chi tiết được đối chiếu khớp 100% tại Mục 2.2 và `04_checklist_kiem_tra_lich_bieu.md`.)*
+
+---
+
+## 4. Phân công biên soạn & rà soát
+
+- **Người phụ trách chính:** Nguyễn Thành Long (`2451160807`).
+- **Người rà soát & đối chiếu:** Nguyễn Hải Yến, Nguyễn Thùy Dương, Nguyễn Văn Đạt.
