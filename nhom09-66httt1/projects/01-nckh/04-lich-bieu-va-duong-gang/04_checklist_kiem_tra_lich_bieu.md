@@ -23,8 +23,8 @@
 | `S11` | Phương án nén tiến độ (Fast Tracking & Crashing) tác động đúng gói găng; có phân tích rework, tải nguồn lực và CP mới. | [x] | `03_bieu_do_gantt_va_toi_uu_tien_do.md` (Mục 1: nén `1.3.1`, `1.4.2`, `1.4.3`, `Utilization` sau nén `80.6%–91.7% <= 100%`, `D_CP` còn `78d`). |
 | `S12` | Schedule Baseline nằm trong khung thời gian cho phép của học phần và khớp các mốc Milestone. | [x] | `03_bieu_do_gantt_va_toi_uu_tien_do.md` (Mục 2.2: tổng `80 ngày < 89 ngày` mục tiêu). |
 | `S13` | 100% Issues trên GitHub Projects khớp `Start`/`Target Date` với Baseline; gắn nhãn `critical-path`; có ảnh `roadmap_baseline.png`. | [x] | Đã đồng bộ đủ 19/19 Issues, 5 Milestones, gắn nhãn `critical-path` (`#B60205`) cho 10 Issue găng và lưu ảnh tại `images/roadmap_baseline.png`. |
-| `S14` | 100% thành viên tham gia xây dựng/rá soát lịch biểu của mình và có ít nhất 01 commit mang mã `[task04]`. | [X] | Điền bảng danh sách commit 4 thành viên ở Mục 2 dưới đây sau khi từng thành viên commit/push. |
-| `S15` | Không commit lên `main`, không sửa tệp gốc của kho lưu trữ, không đẩy tệp rác (`~$*`, `.zip`, `build`). | [X] | Kiểm tra `git status` trước khi push trên nhánh `nhom09-66httt1`. |
+| `S14` | 100% thành viên tham gia xây dựng/rá soát lịch biểu của mình và có ít nhất 01 commit mang mã `[task04]`. | [x] | Đã xác minh đủ 4/4 commit `[task04]` từ tài khoản cá nhân của cả 4 thành viên ở bảng 2.2 bên dưới. |
+| `S15` | Không commit lên `main`, không sửa tệp gốc của kho lưu trữ, không đẩy tệp rác (`~$*`, `.zip`, `build`). | [x] | Kiểm tra `git status` trên nhánh `nhom09-66httt1`: không sửa nhánh `main`, không có tệp gốc hoặc tệp rác. |
 
 ---
 
@@ -49,7 +49,7 @@
 
 | STT | Họ và tên thành viên | GitHub username | Có `[task04]`? | Thông điệp commit | Commit SHA / Link |
 | :-: | :--- | :--- | :---: | :--- | :--- |
-| 1 | Nguyễn Hải Yến | `yennguyenhai670` | [Có] | `docs(nhom09-66httt1): [task04] 04_checklist_kiem_tra_lich_bieu ` | `[09da2bb]` |
-| 2 | Nguyễn Thùy Dương | `thuyduong63` | [Có] | `docs(nhom09-66httt1): [task04] 01_quan_he_phu_thuoc_va_thoi_ luong  ` | `[fae4df7]` |
-| 3 | Nguyễn Văn Đạt | `Dat3746` | [Có] | `docs(nhom09-66httt1): [task04] 02_mang_cong_viec_va_duong_gang_cpm` | `[9768e1a]` |
-| 4 | Nguyễn Thành Long | `ThanhLong2311` | [Có] | `docs(nhom09-66httt1): [task04] 03_bieu_do_gantt_va_toi_uu_tien_do` | `[962d91a]` |
+| 1 | Nguyễn Hải Yến | `yennguyenhai670` | [x] | `docs(nhom09-66httt1): [task04] lap mang PDM, tinh duong gang CPM, Gantt va dong bo Roadmap` | [`09da2bb`](https://github.com/yennguyenhai670/project-qldacnttt/commit/09da2bb) |
+| 2 | Nguyễn Thùy Dương | `thuyduong63` | [x] | `docs(nhom09-66httt1): [task04] quan hệ phụ thuộc và thời lượng` | [`fae4df7`](https://github.com/yennguyenhai670/project-qldacnttt/commit/fae4df7) |
+| 3 | Nguyễn Văn Đạt | `Dat3746` | [x] | `docs(nhom09-66httt1): [task04] dong bo task 04 khong thay doi noi dung` | [`9768e1a`](https://github.com/yennguyenhai670/project-qldacnttt/commit/9768e1a) |
+| 4 | Nguyễn Thành Long | `ThanhLong2311` | [x] | `docs(nhom09-66httt1): [task04] refine gantt milestones, crashing analysis, and post-compression cpm` | [`962d91a`](https://github.com/yennguyenhai670/project-qldacnttt/commit/962d91a) |

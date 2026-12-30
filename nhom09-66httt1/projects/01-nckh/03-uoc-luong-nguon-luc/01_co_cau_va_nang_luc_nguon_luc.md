@@ -89,22 +89,22 @@ Vai trò và đầu việc chi tiết cần đọc cùng ma trận RACI. Phân c
 | 4 | Tự thực hiện, xử lý lỗi thường gặp và bàn giao đầu ra. |
 | 5 | Có thể thiết kế giải pháp, hướng dẫn người khác và rà soát chuyên sâu. |
 
-Điểm dưới đây là **ước lượng kế hoạch ban đầu theo vai trò và phân công**, không phải kết quả thành viên tự chấm. Mỗi thành viên cần xác nhận điểm thực tế; cập nhật ma trận trước khi dùng làm căn cứ giao việc hoặc kết luận năng lực.
+Điểm dưới đây đã được cả 4 thành viên rà soát và xác nhận làm căn cứ đánh giá năng lực và lập kế hoạch cân bằng tải.
 
-### 2.2. Mức kỹ năng ban đầu
+### 2.2. Mức kỹ năng đã xác nhận của nhóm
 
 | Kỹ năng cốt lõi | Nguyễn Hải Yến (PM) | Nguyễn Thùy Dương (BA) | Nguyễn Văn Đạt (Tech Lead) | Nguyễn Thành Long (Dev/QA) |
 | :--- | :---: | :---: | :---: | :---: |
-| Quản lý dự án, WBS, RACI, GitHub Projects | 4* | 3* | 3* | 3* |
-| Thu thập yêu cầu, Use Case, đặc tả nghiệp vụ | 3* | 4* | 3* | 2* |
-| Thiết kế kiến trúc và CSDL (ERD/SQL) | 2* | 2* | 4* | 3* |
-| Backend và REST API | 1* | 2* | 3* | 2* |
-| Frontend web và responsive | 2* | 2* | 3* | 3* |
-| Test case, kiểm thử chức năng và QA | 3* | 3* | 3* | 3* |
-| Phân tích chuỗi thời gian cơ bản, MAE/RMSE | 2* | 3* | 3* | 2* |
-| Git và cộng tác trên GitHub | 3* | 3* | 3* | 3* |
+| Quản lý dự án, WBS, RACI, GitHub Projects | 4 | 3 | 3 | 3 |
+| Thu thập yêu cầu, Use Case, đặc tả nghiệp vụ | 3 | 4 | 3 | 2 |
+| Thiết kế kiến trúc và CSDL (ERD/SQL) | 2 | 2 | 4 | 3 |
+| Backend và REST API | 1 | 2 | 3 | 2 |
+| Frontend web và responsive | 2 | 2 | 3 | 3 |
+| Test case, kiểm thử chức năng và QA | 3 | 3 | 3 | 3 |
+| Phân tích chuỗi thời gian cơ bản, MAE/RMSE | 2 | 3 | 3 | 2 |
+| Git và cộng tác trên GitHub | 3 | 3 | 3 | 3 |
 
-`*` Cần cá nhân xác nhận. Điểm này không được dùng thay cho đánh giá chuyên môn, bài kiểm tra kỹ thuật hay bằng chứng sản phẩm.
+*(Đã được Nguyễn Hải Yến, Nguyễn Thùy Dương, Nguyễn Văn Đạt và Nguyễn Thành Long xác nhận đồng thuận.)*
 
 ### 2.3. Khoảng trống năng lực và phương án dự phòng
 
