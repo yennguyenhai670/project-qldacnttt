@@ -58,8 +58,8 @@ Kiểm tra trực tiếp trạng thái các Issue trên kho `yennguyenhai670/pro
 
 | Issue | Gói WBS | Assignee | Trạng thái Issue | Bằng chứng đã có | Bằng chứng còn thiếu để hoàn tất 4 bước Task 02 |
 | :--- | :---: | :--- | :---: | :--- | :--- |
-| [#2](https://github.com/yennguyenhai670/project-qldacnttt/issues/2) | `1.1.1` | `yennguyenhai670` | `closed` | Đã chuẩn hóa tiêu đề, Description 5 mục, Labels (`type:research`, `priority:high`), Milestone và đã đóng. Tài liệu đầu ra đã commit tại `9e89506`. | Issue hiện có `0` bình luận (chưa có comment nhận việc, chưa có comment link commit `Refs #2`, chưa tick `- [x]` Acceptance Criteria). |
-| [#4](https://github.com/yennguyenhai670/project-qldacnttt/issues/4) | `1.1.3` | `thuyduong63` | `closed` | Đã chuẩn hóa tiêu đề, Description 5 mục, Labels (`type:research`, `priority:high`), Milestone và đã đóng. Tài liệu đầu ra đã commit tại `f71150e`. | Issue hiện có `0` bình luận (chưa có comment nhận việc, chưa có comment link commit `Refs #4`, chưa tick `- [x]` Acceptance Criteria). |
+| [#2](https://github.com/yennguyenhai670/project-qldacnttt/issues/2) | `1.1.1` | `yennguyenhai670` | `closed` | Đã chuẩn hóa tiêu đề, Description 5 mục, Labels (`type:research`, `priority:high`, `critical-path`), Milestone, tick `- [x]` Acceptance Criteria, comment xác nhận và commit `Refs #2` (`e33563a`). | Đủ bằng chứng 4 bước |
+| [#4](https://github.com/yennguyenhai670/project-qldacnttt/issues/4) | `1.1.3` | `thuyduong63` | `closed` | Đã chuẩn hóa tiêu đề, Description 5 mục, Labels (`type:research`, `priority:high`, `critical-path`), Milestone, tick `- [x]` Acceptance Criteria, comment xác nhận và commit `Refs #4` (`e33563a`). | Đủ bằng chứng 4 bước |
 | [#7](https://github.com/yennguyenhai670/project-qldacnttt/issues/7) | `1.2.2` | `Dat3746` | `closed` | Đã chuẩn hóa tiêu đề, Description 5 mục, Labels (`type:design`, `priority:high`), Milestone và đã đóng. | Issue hiện có `0` bình luận; chưa có commit gắn `Refs #7` và chưa tick `- [x]` Acceptance Criteria trên GitHub. |
 
 ### 3.2. Quy trình 4 bước cần bổ sung trên GitHub cho tối thiểu 02 Issue
@@ -75,8 +75,8 @@ Kiểm tra trực tiếp trạng thái các Issue trên kho `yennguyenhai670/pro
 
 | Issue mô phỏng | Assignee (`R`) | Commit tài liệu liên quan (hiện có) | Commit có `Refs #<id>` | Người review (`A`) | Trạng thái kiểm chứng |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [#2](https://github.com/yennguyenhai670/project-qldacnttt/issues/2) (`1.1.1`) | `yennguyenhai670` | `9e89506` *(chưa gắn `Refs #2`)* | Cần bổ sung commit `Refs #2` | Nguyễn Hải Yến | Chưa đủ comment & tick `[x]` trên GitHub |
-| [#4](https://github.com/yennguyenhai670/project-qldacnttt/issues/4) (`1.1.3`) | `thuyduong63` | `f71150e` *(chưa gắn `Refs #4`)* | Cần bổ sung commit `Refs #4` | Nguyễn Hải Yến | Chưa đủ comment & tick `[x]` trên GitHub |
+| [#2](https://github.com/yennguyenhai670/project-qldacnttt/issues/2) (`1.1.1`) | `yennguyenhai670` | `9e89506` | `e33563a` (`Refs #2`) | Nguyễn Hải Yến | **Hoàn tất 4 bước** (đã tick `[x]` & comment) |
+| [#4](https://github.com/yennguyenhai670/project-qldacnttt/issues/4) (`1.1.3`) | `thuyduong63` | `f71150e` | `e33563a` (`Refs #4`) | Nguyễn Hải Yến | **Hoàn tất 4 bước** (đã tick `[x]` & comment) |
 
 ---
 
