@@ -23,15 +23,17 @@ Các chỉ tiêu dưới đây là **ngưỡng chất lượng mục tiêu** áp
 | **Tính khả dụng / Tính sử dụng** *(Usability)* | Người dùng mới (sinh viên dùng thử) hoàn tất thao tác nhập 1 giao dịch thu/chi mới trong **≤ 30 giây** và **≤ 3 bước**; giao diện responsive cơ bản hiển thị không vỡ bố cục ở cả màn hình máy tính (`≥ 1280px`) và điện thoại (`375px`); **100%** lỗi nhập liệu có thông báo tiếng Việt rõ ràng. | Kiểm thử giao diện trên Chrome DevTools Device Toolbar (`Desktop` & `Mobile`) và lấy phản hồi dùng thử nội bộ từ các thành viên nhóm / người dùng thử. |
 | **Khả năng bảo trì** *(Maintainability)* | Mã nguồn tách rõ **3 phân hệ** (`src/frontend/`, `src/backend/`, `src/database/`); **100%** thành viên khác có thể cài đặt, nạp `seed data` và khởi chạy lại ứng dụng thành công theo `README.md` trong **≤ 15 phút** mà không cần thao tác ngoài tài liệu. | Thực hiện **clean-install test** trên máy một thành viên không trực tiếp viết backend/frontend theo đúng hướng dẫn trong `nhom09-66httt1/README.md`. |
 
-### 1.2. Definition of Done
+### 1.2. Definition of Done (DoD)
 
-Một Issue được chuyển sang Done khi đáp ứng các điều kiện sau
+Một Issue trên GitHub Projects (`Todo → In Progress → In Review → Done`) chỉ được phép chuyển sang trạng thái **`Done`** và đóng Issue khi đáp ứng **đầy đủ 5 điều kiện bắt buộc** sau:
 
-1. [Điền]
-2. [Điền]
-3. [Điền]
-4. [Điền]
-5. [Điền nếu cần]
+1. **Đạt 100% Tiêu chí nghiệm thu (Acceptance Criteria):** Tất cả các ô checklist `- [ ]` trong phần mô tả Issue đã được thực hiện đầy đủ và đánh dấu `- [x]`, bám sát phạm vi `In-Scope` (không tự ý thêm hạng mục `Out-of-Scope` khi chưa có Change Request được duyệt).
+2. **Đảm bảo chất lượng & không lỗi nghiêm trọng:**
+   - *Với Issue tài liệu:* Không sai chính tả, không lỗi cú pháp Markdown/bảng biểu/công thức; số liệu khớp 100% với 3 Baseline (`01_tong_hop_du_an_va_baseline.md`) và các Task trước đó.
+   - *Với Issue mã nguồn/chức năng:* Đã chạy kiểm thử theo bộ Test Cases tương ứng, đạt các ngưỡng ISO/IEC 25010 tại Mục 1.1 và không còn lỗi mức nghiêm trọng (`Critical/Blocker`) làm sai lệch số dư, cảnh báo ngân sách hoặc kết quả dự đoán.
+3. **Tuân thủ kỷ luật Git & liên kết truy vết:** Toàn bộ thay đổi được đẩy lên đúng nhánh nhóm `nhom09-66httt1` bằng tài khoản GitHub cá nhân của người thực hiện, thông điệp commit đúng cú pháp học phần kèm `Refs #<id>` (hoặc `Closes #<id>`), không sửa tệp gốc của kho và không đẩy tệp rác (`.env`, `node_modules/`, `~$*`, `*.zip`).
+4. **Qua bước kiểm duyệt chéo (`In Review`):** Đã được ít nhất **01 thành viên khác** (QA/QC hoặc Tech Lead/BA tùy loại Issue) rà soát và ghi nhận kết quả kiểm tra; các lỗi phát hiện trong quá trình review đã được khắc phục.
+5. **Được PM xác nhận & đồng bộ bảng tiến độ:** PM (`yennguyenhai670`) bình luận xác nhận nghiệm thu trên Issue, đảm bảo các trường `Assignee`, `Milestone`, `Labels`, `Estimate`, `Start Date`, `Target Date` trên GitHub Projects đã được cập nhật đầy đủ trước khi đóng Issue.
 
 ### 1.3. Nhật ký review / kiểm thử
 
