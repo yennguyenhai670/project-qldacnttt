@@ -1,22 +1,27 @@
 # 03. Chất lượng và Truyền thông
 
-- **Học phần:** CSE392 — Quản lý dự án CNTT
-- **Nhóm:** 09 — 66HTTT1
-- **Phụ trách:** Nguyễn Thành Long (QA/QC)
+- **Học phần:** CSE392 — Quản lý dự án Công nghệ thông tin
+- **Dự án:** Xây dựng ứng dụng web quản lý chi tiêu và cảnh báo vượt ngân sách cho sinh viên, đồng thời đánh giá độ chính xác của các phương pháp dự đoán chi tiêu
+- **Nhóm thực hiện:** Nhóm 09 (`nhom09-66httt1`) — Lớp `66HTTT1`
+- **Giảng viên hướng dẫn:** Đỗ Oanh Cường
+- **Người phụ trách chính:** Nguyễn Thành Long (`2451160807` — QA/QC, GitHub: `ThanhLong2311`)
+- **Theo dõi GitHub Issue:** `#28` (`[FINAL-03]`, Milestone `M_FINAL`)
 
-> Khung điền. Chỉ ghi kết quả kiểm tra và nội dung họp đã thực hiện khi có minh chứng.
+> **Nguyên tắc ghi nhận:** Phân biệt rõ chỉ tiêu chất lượng mục tiêu (kế hoạch), kết quả rà soát/kiểm thử đã thực hiện có minh chứng thực tế và các hạng mục dự kiến. Không ghi `Pass`/`Fail` hoặc nội dung họp chưa diễn ra.
 
 ## 1. Kế hoạch chất lượng
 
 ### 1.1. Chỉ tiêu ISO/IEC 25010
 
-| Đặc tính | Ngưỡng định lượng | Cách kiểm chứng |
-|---|---|---|
-| Tính phù hợp chức năng | [Điền] | [Điền] |
-| Hiệu năng | [Điền] | [Điền] |
-| An toàn thông tin | [Điền] | [Điền] |
-| Tính khả dụng | [Điền] | [Điền] |
-| Khả năng bảo trì | [Điền] | [Điền] |
+Các chỉ tiêu dưới đây là **ngưỡng chất lượng mục tiêu** áp dụng cho prototype web chạy local/nội bộ của Nhóm 09 (kế thừa từ `02_tuyen_bo_pham_vi.md` và `01_tong_hop_du_an_va_baseline.md`):
+
+| Đặc tính (ISO/IEC 25010) | Ngưỡng định lượng mục tiêu | Cách kiểm chứng |
+| :--- | :--- | :--- |
+| **Tính phù hợp chức năng** *(Functional Suitability)* | Đạt **100%** các chức năng cốt lõi `Must Have` (tài khoản demo, CRUD giao dịch Thu–Chi, quản lý danh mục, tổng hợp Dashboard, thiết lập ngân sách, kích hoạt đúng cảnh báo 3 mức `80%` / `90%` / `100%`, tính đúng dự đoán `MA` & `WMA 1:2:3` và sai số `MAE`/`RMSE` trên 3 tháng cuối của bộ dữ liệu `>= 12 tháng`); **0 lỗi nghiêm trọng** làm sai tổng thu/chi/số dư. | Chạy bộ **20–25 Test Cases** (`1.4.1`, `1.4.2`) trên bộ `seed data` chuẩn; đối chiếu tay kết quả tổng hợp & công thức `MA`/`WMA`/`MAE`/`RMSE` với bảng Excel kiểm chứng. |
+| **Hiệu năng** *(Performance Efficiency)* | Thời gian phản hồi thao tác CRUD giao dịch và tải trang Dashboard **≤ 2 giây** (trung bình trên máy local với dữ liệu mẫu `120+` giao dịch / `12 tháng`); thời gian tính và hiển thị dự đoán `MA`/`WMA` **≤ 1 giây**. | Đo trực tiếp bằng tab **Network** của Chrome DevTools trên ít nhất **2 máy cá nhân** của thành viên trước buổi demo (`1.4.2`). |
+| **An toàn thông tin** *(Security)* | **100%** dữ liệu phân tách theo tài khoản demo (người dùng A không xem/sửa được giao dịch của người dùng B); **0 dữ liệu tài chính thật** và **0 tệp nhạy cảm** (`.env`, mật khẩu thật, API key) bị đẩy lên kho GitHub; kiểm tra đầu vào ngăn số tiền âm/rỗng (`<= 0`). | Kiểm thử luồng đăng nhập/đăng xuất giữa 2 tài khoản demo, nhập dữ liệu biên âm/chuỗi rỗng; rà soát `.gitignore` và kiểm tra lịch sử commit Git. |
+| **Tính khả dụng / Tính sử dụng** *(Usability)* | Người dùng mới (sinh viên dùng thử) hoàn tất thao tác nhập 1 giao dịch thu/chi mới trong **≤ 30 giây** và **≤ 3 bước**; giao diện responsive cơ bản hiển thị không vỡ bố cục ở cả màn hình máy tính (`≥ 1280px`) và điện thoại (`375px`); **100%** lỗi nhập liệu có thông báo tiếng Việt rõ ràng. | Kiểm thử giao diện trên Chrome DevTools Device Toolbar (`Desktop` & `Mobile`) và lấy phản hồi dùng thử nội bộ từ các thành viên nhóm / người dùng thử. |
+| **Khả năng bảo trì** *(Maintainability)* | Mã nguồn tách rõ **3 phân hệ** (`src/frontend/`, `src/backend/`, `src/database/`); **100%** thành viên khác có thể cài đặt, nạp `seed data` và khởi chạy lại ứng dụng thành công theo `README.md` trong **≤ 15 phút** mà không cần thao tác ngoài tài liệu. | Thực hiện **clean-install test** trên máy một thành viên không trực tiếp viết backend/frontend theo đúng hướng dẫn trong `nhom09-66httt1/README.md`. |
 
 ### 1.2. Definition of Done
 
