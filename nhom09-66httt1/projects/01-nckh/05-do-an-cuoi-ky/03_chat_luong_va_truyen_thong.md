@@ -37,13 +37,27 @@ Một Issue trên GitHub Projects (`Todo → In Progress → In Review → Done`
 
 ### 1.3. Nhật ký review / kiểm thử
 
-| Mã | Đối tượng | Người thực hiện | Tiêu chí | Pass/Fail | Minh chứng / Ghi chú |
-|---|---|---|---|---|---|
-| QA-01 | [Điền] | [Điền] | [Điền] | [Điền] | [Link] |
-| QA-02 | [Điền] | [Điền] | [Điền] | [Điền] | [Link] |
-| QA-03 | [Điền] | [Điền] | [Điền] | [Điền] | [Link] |
-| QA-04 | [Điền] | [Điền] | [Điền] | [Điền] | [Link] |
-| QA-05 | [Điền] | [Điền] | [Điền] | [Điền] | [Link] |
+> **Phân biệt trạng thái:** Bảng **1.3.1** ghi nhận các hoạt động **QA/review hồ sơ thực tế** đã diễn ra và có Commit SHA minh chứng trên nhánh `nhom09-66httt1`. Bảng **1.3.2** là **hạng mục kiểm thử phần mềm dự kiến** (do mã nguồn `src/` đang ở giai đoạn khởi tạo, chưa thực thi kiểm thử thực tế nên không ghi `Pass`/`Fail`).
+
+#### 1.3.1. Nhật ký QA/Review thực tế (đã thực hiện, có minh chứng Git)
+
+| Mã | Ngày | Đối tượng rà soát | Người thực hiện | Tiêu chí kiểm tra | Kết quả | Minh chứng / Ghi chú |
+| :---: | :---: | :--- | :--- | :--- | :---: | :--- |
+| `QA-01` | `2026-12-06` | `04_raci_va_kiem_soat_pham_vi.md` vs `03_wbs_phan_ra_cong_viec.md` (Task 01) | Nguyễn Thành Long (`ThanhLong2311`) | Khớp 1-1 mã WBS, vai trò `R` và có Sổ Change Log mẫu | **Fail → Pass** | Phát hiện lệch tên `1.1.3`/`1.3.3`, lệch vai trò `R` ở `1.1.2`/`1.2.1` và thiếu Change Log mẫu; đã sửa tại [`d8e7ff7`](https://github.com/yennguyenhai670/project-qldacnttt/commit/d8e7ff7). |
+| `QA-02` | `2026-12-17` | 4 ảnh minh chứng GitHub Projects (`02-github-projects/images/`) (Task 02) | Nguyễn Thành Long (`ThanhLong2311`) | Hiển thị đủ cột Board/Table, không bị popup hoặc header che chữ | **Fail → Pass** | Ảnh cũ bị cắt cột `Done`, dính popup Roadmap và che chữ Issue `#18`; đã chụp lại 4 ảnh PNG chuẩn tại [`ac8bb3b`](https://github.com/yennguyenhai670/project-qldacnttt/commit/ac8bb3b). |
+| `QA-03` | `2026-12-23` | `03_danh_gia_va_can_bang_nguon_luc.md` (Task 03) | Nguyễn Thành Long (`ThanhLong2311`) | Đồng bộ số liệu Bảng 4.2/4.3, đủ 5 biện pháp xử lý Skill Gap & SPOF | **Fail → Pass** | Phát hiện mâu thuẫn mô tả `1.3.1` cũ với Bảng 4.2, thiếu biện pháp Upskilling & Cộng giờ PERT; đã sửa tại [`6d2e40b`](https://github.com/yennguyenhai670/project-qldacnttt/commit/6d2e40b). |
+| `QA-04` | `2026-12-24` | `03_bieu_do_gantt_va_toi_uu_tien_do.md` (Task 04) | Nguyễn Thành Long (`ThanhLong2311`) | Khớp CPM, có bảng tính lại sau nén tiến độ & đủ mốc Milestone trên Gantt | **Fail → Pass** | Bổ sung bảng tính lại CPM (`D_CP = 78d`, `Z = +2.20`), mốc Milestone trên Gantt và bỏ ghi chú mẫu Mục 3.2 tại [`962d91a`](https://github.com/yennguyenhai670/project-qldacnttt/commit/962d91a). |
+| `QA-05` | `2026-12-30` | Vòng đời Issue `#2`, `#4`, Skill Matrix & Checklist `S14`–`S15` (Task 02–04) | Nguyễn Hải Yến (`yennguyenhai670`) & Nhóm 09 | Có comment nhận việc, `Refs #id`, tick `[x]` Acceptance Criteria, đủ 4 SHA | **Fail → Pass** | Đã bổ sung mô phỏng vòng đời `#2`, `#4`, xác nhận Skill Matrix và chuẩn hóa checklist tại [`e33563a`](https://github.com/yennguyenhai670/project-qldacnttt/commit/e33563a), [`7dbcc3a`](https://github.com/yennguyenhai670/project-qldacnttt/commit/7dbcc3a). |
+| `QA-06` | `2026-12-31` | `01_tong_hop_du_an_va_baseline.md` (Đồ án cuối kỳ — `#26`) | Nguyễn Hải Yến (`yennguyenhai670`) | Nhất quán 3 Baseline (19 WBS, `E = 250h`, `D_CP = 80d`, `Z = +1.80`, `BAC = 55M`) | **Pass** | Đã khóa 3 Baseline và đồng bộ phân bổ nguồn lực tại [`bd87d07`](https://github.com/yennguyenhai670/project-qldacnttt/commit/bd87d07), [`d4cb184`](https://github.com/yennguyenhai670/project-qldacnttt/commit/d4cb184). |
+
+#### 1.3.2. Hạng mục kiểm thử phần mềm dự kiến (chưa thực hiện)
+
+| Mã | Đối tượng dự kiến kiểm thử | Phụ trách (theo RACI/Project) | Tiêu chí ISO/IEC 25010 áp dụng | Trạng thái | Ghi chú |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| `TC-01` | Đăng nhập demo, CRUD giao dịch Thu–Chi, danh mục & tính số dư Dashboard | Nguyễn Hải Yến (`#15`), Nguyễn Thùy Dương (`#14`) | Tính phù hợp chức năng, An toàn thông tin | **Dự kiến (Chưa chạy)** | Thực hiện sau khi hoàn thành `1.3.1`, `1.3.2` (`#10`, `#11`). |
+| `TC-02` | Thiết lập ngân sách & kích hoạt cảnh báo 3 mức (`80%`, `90%`, `100%`) | Nguyễn Hải Yến (`#15`), Nguyễn Thành Long (`#12`) | Tính phù hợp chức năng, Tính sử dụng | **Dự kiến (Chưa chạy)** | Kiểm thử dữ liệu biên dưới ngưỡng, đúng ngưỡng và vượt ngưỡng. |
+| `TC-03` | Dự đoán chi tiêu `MA`, `WMA (1:2:3)` & đánh giá `MAE`/`RMSE` (3 tháng cuối) | Nguyễn Thùy Dương (`#24`), Nguyễn Thành Long (`#23`) | Tính phù hợp chức năng, Hiệu năng | **Dự kiến (Chưa chạy)** | Đối chiếu kết quả tính toán trên bộ `seed data >= 12 tháng`. |
+| `TC-04` | Hiệu năng tải trang (`≤ 2s`), giao diện Responsive & Clean-install theo `README` | Nguyễn Thành Long (`#16`), Nguyễn Văn Đạt (`#16`) | Hiệu năng, Tính khả dụng, Khả năng bảo trì | **Dự kiến (Chưa chạy)** | Đo bằng Chrome DevTools trên ít nhất 2 máy trước demo cuối. |
 
 ## 2. Truyền thông và bên liên quan
 
