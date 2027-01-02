@@ -63,8 +63,18 @@ Một Issue trên GitHub Projects (`Todo → In Progress → In Review → Done`
 
 ### 2.1. Số kênh giao tiếp
 
-- Số thành viên n = [Điền].
-- K = n × (n − 1) / 2 = [Điền kết quả].
+Công thức tính số kênh giao tiếp hai chiều trong dự án theo PMBOK:
+
+$$K = \frac{n \times (n - 1)}{2}$$
+
+Trong đó $n$ là số người tham gia trực tiếp vào mạng lưới giao tiếp:
+
+| Phạm vi giao tiếp | Thành phần tham gia | Số người ($n$) | Tính số kênh ($K$) | Ý nghĩa quản trị cho Nhóm 09 |
+| :--- | :--- | :-: | :-: | :--- |
+| **Nội bộ nhóm thực hiện** | PM (Yến), BA (Dương), Tech Lead (Đạt), QA/QC (Long) | `4` | $K = \dfrac{4 \times 3}{2} =$ **`6` kênh** | Quy mô nhỏ, nhóm có thể trao đổi trực tiếp nhanh qua chat nhóm và đồng bộ tập trung trên GitHub Issues/Projects. |
+| **Bao gồm Giảng viên hướng dẫn** | 4 thành viên nhóm + GVHD Đỗ Oanh Cường | `5` | $K = \dfrac{5 \times 4}{2} =$ **`10` kênh** | Chỉ tăng thêm 1 người nhưng số kênh tăng thêm 4 kênh (`+66.7%`). Do đó PM làm đầu mối báo cáo/tiếp nhận phản hồi chính thức với GVHD để tránh truyền đạt mâu thuẫn. |
+
+*(Ghi chú: Khi mở rộng sang giai đoạn dùng thử nội bộ với sinh viên người dùng thử, nhóm thu thập phản hồi qua biểu mẫu chuẩn và đầu mối BA/QA để không làm phình số kênh giao tiếp trực tiếp.)*
 
 ### 2.2. Stakeholder Register
 
